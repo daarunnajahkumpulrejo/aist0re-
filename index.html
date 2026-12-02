@@ -18,13 +18,13 @@
         extend: {
           colors: {
             brand: {
-              logoBg: '#CBC5A0',       // Background hangat sesuai warna latar logo
+              logoBg: '#CBC5A0',       // Background hangat asli sesuai warna latar logo AIST0RE
               logoBgLight: '#D9D3AF',  // Varian terang untuk kontras halus
               logoBgDark: '#B5AF89',   // Varian aksen border/garis
-              red: '#EB0505',          // Merah menyala logo AIST0RE
+              red: '#EB0505',          // Merah menyala asli logo AIST0RE
               redDark: '#C70404',
-              black: '#121212',        // Hitam pekat dominan
-              cardDark: '#1A1A1A',     // Latar kartu gelap
+              black: '#121212',        // Hitam pekat dominan asli
+              cardDark: '#1A1A1A',     // Latar kartu gelap asli
               cardMuted: '#242424',
               borderDark: '#2E2D27'
             }
@@ -42,6 +42,11 @@
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <style>
+    /* ==========================================================================
+       AIST0RE GLASSY SIDEBAR V10 — CUSTOM GLASSMORPHISM SYSTEM
+       Menggunakan 100% palet warna asli AIST0RE (#CBC5A0, #121212, #EB0505)
+       ========================================================================== */
+
     /* Custom Geometric Grid Accent dengan warna tema logo */
     .bg-grid-pattern {
       background-size: 32px 32px;
@@ -49,544 +54,1239 @@
         linear-gradient(to right, rgba(18, 18, 18, 0.07) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(18, 18, 18, 0.07) 1px, transparent 1px);
     }
+
     .badge-editorial {
       letter-spacing: 0.12em;
     }
+
+    /* Floating Glass Sidebar V10 (Desktop Left Vertical Capsule) */
+    .glass-sidebar-v10 {
+      background: rgba(18, 18, 18, 0.86);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border: 1.5px solid rgba(203, 197, 160, 0.28);
+      box-shadow: 
+        0 22px 48px -12px rgba(18, 18, 18, 0.55),
+        0 0 0 1px rgba(18, 18, 18, 0.45),
+        inset 0 1px 0 rgba(203, 197, 160, 0.22);
+    }
+
+    /* Floating Glass Bottom Dock (Mobile & Tablet) */
+    .glass-mobile-dock {
+      background: rgba(18, 18, 18, 0.90);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border: 1.5px solid rgba(203, 197, 160, 0.30);
+      box-shadow: 
+        0 16px 38px -8px rgba(18, 18, 18, 0.65),
+        inset 0 1px 0 rgba(203, 197, 160, 0.2);
+    }
+
+    /* Glass Top Header Bar (Mobile / Tablet) */
+    .glass-topbar-mobile {
+      background: rgba(203, 197, 160, 0.82);
+      backdrop-filter: blur(16px) saturate(140%);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      border-bottom: 1.5px solid rgba(18, 18, 18, 0.18);
+    }
+
+    /* Glass Dark Card (Untuk Kartu Produk, Hero Preview, Keunggulan, Cara Pesan, FAQ) */
+    .glass-dark-card {
+      background: rgba(18, 18, 18, 0.88);
+      backdrop-filter: blur(18px) saturate(150%);
+      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      border: 1.5px solid rgba(203, 197, 160, 0.24);
+      box-shadow: 
+        8px 8px 0px 0px #EB0505,
+        0 20px 40px -15px rgba(18, 18, 18, 0.45),
+        inset 0 1px 0 rgba(203, 197, 160, 0.16);
+    }
+
+    /* Glass Dark Panel (Untuk Container Besar seperti Checkout & Video Showcase) */
+    .glass-dark-panel {
+      background: rgba(18, 18, 18, 0.90);
+      backdrop-filter: blur(22px) saturate(150%);
+      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      border: 1.5px solid rgba(203, 197, 160, 0.26);
+      box-shadow: 
+        10px 10px 0px 0px #EB0505,
+        0 24px 50px -14px rgba(18, 18, 18, 0.5),
+        inset 0 1px 0 rgba(203, 197, 160, 0.18);
+    }
+
+    /* Glass Sub-Surface di dalam Dark Card */
+    .glass-sub-surface {
+      background: rgba(36, 36, 36, 0.65);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(203, 197, 160, 0.16);
+    }
+
+    /* Glass Warm Pill Badge */
+    .glass-warm-pill {
+      background: rgba(217, 211, 175, 0.55);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(18, 18, 18, 0.22);
+    }
+
+    /* Sidebar Item Tooltip Pill (Desktop Hover/Focus) */
+    .sidebar-tooltip {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateX(-8px) scale(0.96);
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      background: rgba(18, 18, 18, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(203, 197, 160, 0.32);
+      box-shadow: 0 10px 25px -5px rgba(18, 18, 18, 0.5);
+    }
+
+    .sidebar-nav-item:hover .sidebar-tooltip,
+    .sidebar-nav-item:focus-visible .sidebar-tooltip {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(0) scale(1);
+    }
+
+    /* Active State Glow pada Menu Sidebar */
+    .nav-item-active {
+      background-color: #EB0505 !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 0 20px rgba(235, 5, 5, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    /* Modal Glass Card */
+    .glass-modal-card {
+      background: rgba(24, 24, 24, 0.92);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      border: 2px solid #EB0505;
+      box-shadow: 
+        10px 10px 0px 0px #121212,
+        0 25px 60px -12px rgba(0, 0, 0, 0.75);
+    }
   </style>
 </head>
-<body class="bg-brand-logoBg text-brand-black font-sans antialiased selection:bg-brand-red selection:text-white relative">
+<body class="bg-brand-logoBg text-brand-black font-sans antialiased selection:bg-brand-red selection:text-white relative overflow-x-hidden">
 
-  <!-- ================= NAVBAR ================= -->
-  <header class="sticky top-0 z-40 bg-brand-logoBg/95 backdrop-blur-md border-b-2 border-brand-black">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-      <!-- Logo Official -->
-      <a href="#" class="flex items-center gap-3 group focus:outline-none" aria-label="AIST0RE Beranda">
+  <!-- ================= FLOATING GLASS SIDEBAR V10 (DESKTOP LEFT) ================= -->
+  <aside 
+    aria-label="Navigasi Utama AIST0RE"
+    class="glass-sidebar-v10 fixed left-4 xl:left-6 top-1/2 -translate-y-1/2 z-40 hidden lg:flex flex-col items-center justify-between w-[72px] py-4 px-2.5 rounded-full transition-all duration-300"
+  >
+    <!-- Top Brand Logo -->
+    <a 
+      href="#beranda" 
+      onclick="handleNavClick(event, 'beranda')"
+      class="group relative flex items-center justify-center w-12 h-12 rounded-full p-0.5 bg-brand-logoBg border-2 border-brand-red shadow-[0_0_15px_rgba(235,5,5,0.35)] transition-transform duration-300 hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
+      aria-label="AIST0RE Beranda"
+    >
+      <img 
+        src="https://i.imgur.com/tL0yndP.jpeg" 
+        alt="AIST0RE Logo" 
+        class="w-full h-full object-cover rounded-full"
+        onerror="this.onerror=null; this.src='assets/images/logo.png';"
+      />
+      <span class="sidebar-tooltip pointer-events-none absolute left-[64px] whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-extrabold tracking-wide text-brand-logoBg">
+        AIST0RE HUB
+      </span>
+    </a>
+
+    <!-- Divider -->
+    <div class="w-7 h-[1px] bg-brand-logoBg/20 my-2.5"></div>
+
+    <!-- Navigation Icons (7 Menu Utama) -->
+    <nav class="flex flex-col items-center gap-2 w-full" aria-label="Menu Bagian Halaman">
+      <!-- 1. Beranda -->
+      <button 
+        type="button"
+        data-nav-target="beranda"
+        onclick="handleNavClick(event, 'beranda')"
+        aria-label="Beranda"
+        class="sidebar-nav-item nav-item-active relative flex items-center justify-center w-11 h-11 rounded-full text-brand-logoBg/80 hover:text-white hover:bg-white/10 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-red cursor-pointer"
+      >
+        <i data-lucide="home" class="w-5 h-5"></i>
+        <span class="sidebar-tooltip pointer-events-none absolute left-[62px] whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-bold text-white">
+          Beranda
+        </span>
+      </button>
+
+      <!-- 2. Katalog -->
+      <button 
+        type="button"
+        data-nav-target="katalog"
+        onclick="handleNavClick(event, 'katalog')"
+        aria-label="Katalog Produk"
+        class="sidebar-nav-item relative flex items-center justify-center w-11 h-11 rounded-full text-brand-logoBg/80 hover:text-white hover:bg-white/10 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-red cursor-pointer"
+      >
+        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+        <span class="sidebar-tooltip pointer-events-none absolute left-[62px] whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-bold text-white">
+          Katalog
+        </span>
+      </button>
+
+      <!-- 3. Promo -->
+      <button 
+        type="button"
+        data-nav-target="video-promo"
+        onclick="handleNavClick(event, 'video-promo')"
+        aria-label="Video Promo"
+        class="sidebar-nav-item relative flex items-center justify-center w-11 h-11 rounded-full text-brand-logoBg/80 hover:text-white hover:bg-white/10 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-red cursor-pointer"
+      >
+        <i data-lucide="play-circle" class="w-5 h-5"></i>
+        <span class="sidebar-tooltip pointer-events-none absolute left-[62px] whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-bold text-white">
+          Promo
+        </span>
+      </button>
+
+      <!-- 4. Keunggulan -->
+      <button 
+        type="button"
+        data-nav-target="keunggulan"
+        onclick="handleNavClick(event, 'keunggulan')"
+        aria-label="Keunggulan Layanan"
+        class="sidebar-nav-item relative flex items-center justify-center w-11 h-11 rounded-full text-brand-logoBg/80 hover:text-white hover:bg-white/10 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-red cursor-pointer"
+      >
+        <i data-lucide="shield-check" class="w-5 h-5"></i>
+        <span class="sidebar-tooltip pointer-events-none absolute left-[62px] whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-bold text-white">
+          Keunggulan
+        </span>
+      </button>
+
+      <!-- 5. Cara Pesan -->
+      <button 
+        type="button"
+        data-nav-target="cara-pesan"
+        onclick="handleNavClick(event, 'cara-pesan')"
+        aria-label="Cara Pesan"
+        class="sidebar-nav-item relative flex items-center justify-center w-11 h-11 rounded-full text-brand-logoBg/80 hover:text-white hover:bg-white/10 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-red cursor-pointer"
+      >
+        <i data-lucide="list-checks" class="w-5 h-5"></i>
+        <span class="sidebar-tooltip pointer-events-none absolute left-[62px] whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-bold text-white">
+          Cara Pesan
+        </span>
+      </button>
+
+      <!-- 6. FAQ -->
+      <button 
+        type="button"
+        data-nav-target="faq"
+        onclick="handleNavClick(event, 'faq')"
+        aria-label="Pertanyaan Umum FAQ"
+        class="sidebar-nav-item relative flex items-center justify-center w-11 h-11 rounded-full text-brand-logoBg/80 hover:text-white hover:bg-white/10 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-red cursor-pointer"
+      >
+        <i data-lucide="help-circle" class="w-5 h-5"></i>
+        <span class="sidebar-tooltip pointer-events-none absolute left-[62px] whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-bold text-white">
+          FAQ
+        </span>
+      </button>
+
+      <!-- 7. WhatsApp -->
+      <button 
+        type="button"
+        onclick="openDirectWhatsApp()"
+        aria-label="Hubungi WhatsApp Admin"
+        class="sidebar-nav-item relative flex items-center justify-center w-11 h-11 rounded-full text-brand-logoBg hover:bg-brand-red hover:text-white transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-red cursor-pointer"
+      >
+        <i data-lucide="message-circle" class="w-5 h-5"></i>
+        <span class="sidebar-tooltip pointer-events-none absolute left-[62px] whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-bold text-brand-logoBg">
+          WhatsApp Admin
+        </span>
+      </button>
+    </nav>
+
+    <!-- Divider -->
+    <div class="w-7 h-[1px] bg-brand-logoBg/20 my-2.5"></div>
+
+    <!-- Bottom Store Identity Badge -->
+    <button 
+      type="button"
+      onclick="scrollToSection('pemesanan')"
+      aria-label="Identitas Toko AIST0RE & Checkout Cepat"
+      class="sidebar-nav-item relative flex flex-col items-center justify-center w-12 py-2 rounded-2xl bg-white/5 hover:bg-brand-red/20 border border-brand-logoBg/20 text-center transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-red cursor-pointer"
+    >
+      <span class="w-2 h-2 rounded-full bg-brand-red animate-pulse mb-1"></span>
+      <span class="font-display text-[9px] font-extrabold tracking-wider text-brand-logoBg leading-none">AIS</span>
+      <span class="text-[8px] font-mono text-zinc-400 leading-tight mt-0.5">LIVE</span>
+      <span class="sidebar-tooltip pointer-events-none absolute left-[64px] whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-bold text-brand-logoBg">
+        AIST0RE • Klik Checkout Cepat
+      </span>
+    </button>
+  </aside>
+
+  <!-- ================= MOBILE / TABLET TOP GLASS HEADER ================= -->
+  <header class="glass-topbar-mobile sticky top-0 z-30 lg:hidden">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#beranda" onclick="handleNavClick(event, 'beranda')" class="flex items-center gap-2.5 group focus:outline-none" aria-label="AIST0RE Beranda">
         <img 
           src="https://i.imgur.com/tL0yndP.jpeg" 
           alt="AIST0RE Logo" 
-          class="h-11 sm:h-12 w-auto object-contain rounded-xl border-2 border-brand-black shadow-[3px_3px_0px_0px_#121212] transition-transform group-hover:scale-105"
+          class="h-10 w-auto object-contain rounded-xl border-2 border-brand-black shadow-[2px_2px_0px_0px_#121212]"
           onerror="this.onerror=null; this.src='assets/images/logo.png';"
         />
+        <div>
+          <span class="font-display font-black text-sm tracking-tight text-brand-black block leading-none">AIST0RE</span>
+          <span class="text-[10px] font-bold text-brand-black/70 uppercase tracking-wider">Digital Hub</span>
+        </div>
       </a>
 
-      <!-- Navigation Links -->
-      <nav class="hidden md:flex items-center gap-8 text-sm font-extrabold tracking-wider text-brand-black">
-        <a href="#katalog" class="hover:text-brand-red transition-colors">KATALOG</a>
-        <a href="#video-promo" class="hover:text-brand-red transition-colors">PROMO</a>
-        <a href="#keunggulan" class="hover:text-brand-red transition-colors">KEUNGGULAN</a>
-        <a href="#cara-pesan" class="hover:text-brand-red transition-colors">CARA PESAN</a>
-        <a href="#faq" class="hover:text-brand-red transition-colors">FAQ</a>
-      </nav>
-
-      <!-- CTA Tombol Pesan Cepat -->
-      <div class="flex items-center gap-3">
-        <button 
-          type="button"
-          onclick="scrollToSection('pemesanan')"
-          class="inline-flex items-center gap-2 bg-brand-black text-white hover:bg-brand-red border-2 border-brand-black px-5 py-2.5 rounded-full text-xs font-black uppercase tracking-wider transition-all duration-300 shadow-[3px_3px_0px_0px_#EB0505] active:scale-95 cursor-pointer"
-        >
-          <span>Pesan Cepat</span>
-          <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-        </button>
-      </div>
+      <button 
+        type="button"
+        onclick="scrollToSection('pemesanan')"
+        class="inline-flex items-center gap-1.5 bg-brand-black text-white hover:bg-brand-red border-2 border-brand-black px-4 py-2 rounded-full text-xs font-black uppercase tracking-wider transition-all duration-300 shadow-[3px_3px_0px_0px_#EB0505] active:scale-95 cursor-pointer"
+      >
+        <span>Pesan Cepat</span>
+        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+      </button>
     </div>
   </header>
 
-  <!-- ================= HERO SECTION ================= -->
-  <section class="relative bg-brand-logoBg bg-grid-pattern border-b-2 border-brand-black pt-16 pb-20 md:pt-24 md:pb-28 overflow-hidden">
-    <!-- Geometric Accents -->
-    <div class="absolute right-0 top-1/4 w-80 h-80 bg-brand-red/15 rounded-full blur-3xl pointer-events-none"></div>
-    <div class="absolute -left-20 bottom-10 w-72 h-72 bg-brand-black/15 rounded-full blur-2xl pointer-events-none"></div>
+  <!-- ================= MOBILE / TABLET FLOATING BOTTOM GLASS DOCK ================= -->
+  <nav 
+    id="mobileBottomDock"
+    aria-label="Navigasi Cepat Mobile"
+    class="glass-mobile-dock lg:hidden fixed bottom-3 left-1/2 -translate-x-1/2 z-40 w-[95%] max-w-md px-2 py-1.5 rounded-full transition-all duration-300"
+  >
+    <div class="flex items-center justify-between gap-0.5">
+      <button 
+        type="button"
+        data-nav-target="beranda"
+        onclick="handleNavClick(event, 'beranda')"
+        aria-label="Beranda"
+        class="nav-item-active flex flex-col items-center justify-center flex-1 min-h-[44px] py-1 rounded-full text-brand-logoBg/80 hover:text-white transition-all cursor-pointer"
+      >
+        <i data-lucide="home" class="w-4 h-4"></i>
+        <span class="text-[9px] font-bold mt-0.5 leading-none">Beranda</span>
+      </button>
 
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-      <div class="flex flex-col lg:flex-row items-center justify-between gap-12">
-        <div class="w-full lg:w-7/12 text-center lg:text-left">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-black text-brand-logoBg border-2 border-brand-black text-xs font-black mb-6 shadow-[3px_3px_0px_0px_#EB0505]">
-            <span class="w-2 h-2 rounded-full bg-brand-red animate-pulse"></span>
-            AIST0RE OFFICIAL DIGITAL HUB
-          </div>
-          <h1 class="font-display text-4xl sm:text-5xl md:text-6xl font-black tracking-tight leading-[1.1] text-brand-black mb-6">
-            Akses Akun Premium. <br>
-            <span class="text-brand-red underline decoration-brand-black decoration-4 underline-offset-8">Instan, Legal, Hemat.</span>
-          </h1>
-          <p class="text-base sm:text-lg text-brand-black/85 max-w-xl mx-auto lg:mx-0 mb-8 font-medium leading-relaxed">
-            Tingkatkan produktivitas desain & kreasi videomu dengan Canva Pro dan CapCut Privat resmi garansi penuh. Aktif kilat tanpa ribet.
-          </p>
-          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+      <button 
+        type="button"
+        data-nav-target="katalog"
+        onclick="handleNavClick(event, 'katalog')"
+        aria-label="Katalog"
+        class="flex flex-col items-center justify-center flex-1 min-h-[44px] py-1 rounded-full text-brand-logoBg/80 hover:text-white transition-all cursor-pointer"
+      >
+        <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+        <span class="text-[9px] font-bold mt-0.5 leading-none">Katalog</span>
+      </button>
+
+      <button 
+        type="button"
+        data-nav-target="video-promo"
+        onclick="handleNavClick(event, 'video-promo')"
+        aria-label="Promo"
+        class="flex flex-col items-center justify-center flex-1 min-h-[44px] py-1 rounded-full text-brand-logoBg/80 hover:text-white transition-all cursor-pointer"
+      >
+        <i data-lucide="play-circle" class="w-4 h-4"></i>
+        <span class="text-[9px] font-bold mt-0.5 leading-none">Promo</span>
+      </button>
+
+      <button 
+        type="button"
+        data-nav-target="keunggulan"
+        onclick="handleNavClick(event, 'keunggulan')"
+        aria-label="Keunggulan"
+        class="flex flex-col items-center justify-center flex-1 min-h-[44px] py-1 rounded-full text-brand-logoBg/80 hover:text-white transition-all cursor-pointer"
+      >
+        <i data-lucide="shield-check" class="w-4 h-4"></i>
+        <span class="text-[9px] font-bold mt-0.5 leading-none">Unggul</span>
+      </button>
+
+      <button 
+        type="button"
+        data-nav-target="cara-pesan"
+        onclick="handleNavClick(event, 'cara-pesan')"
+        aria-label="Cara Pesan"
+        class="flex flex-col items-center justify-center flex-1 min-h-[44px] py-1 rounded-full text-brand-logoBg/80 hover:text-white transition-all cursor-pointer"
+      >
+        <i data-lucide="list-checks" class="w-4 h-4"></i>
+        <span class="text-[9px] font-bold mt-0.5 leading-none">Pesan</span>
+      </button>
+
+      <button 
+        type="button"
+        data-nav-target="faq"
+        onclick="handleNavClick(event, 'faq')"
+        aria-label="FAQ"
+        class="flex flex-col items-center justify-center flex-1 min-h-[44px] py-1 rounded-full text-brand-logoBg/80 hover:text-white transition-all cursor-pointer"
+      >
+        <i data-lucide="help-circle" class="w-4 h-4"></i>
+        <span class="text-[9px] font-bold mt-0.5 leading-none">FAQ</span>
+      </button>
+
+      <button 
+        type="button"
+        onclick="openDirectWhatsApp()"
+        aria-label="WhatsApp"
+        class="flex flex-col items-center justify-center flex-1 min-h-[44px] py-1 rounded-full text-brand-logoBg hover:bg-brand-red hover:text-white transition-all cursor-pointer"
+      >
+        <i data-lucide="message-circle" class="w-4 h-4"></i>
+        <span class="text-[9px] font-bold mt-0.5 leading-none">WA</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ================= MAIN CONTENT WRAPPER (SAFE MARGIN FOR LEFT SIDEBAR) ================= -->
+  <main class="lg:pl-24 transition-all duration-300">
+
+    <!-- ================= HERO SECTION ================= -->
+    <section id="beranda" class="relative bg-brand-logoBg bg-grid-pattern border-b-2 border-brand-black pt-12 pb-20 md:pt-20 md:pb-28 overflow-hidden">
+      <!-- Geometric Accents -->
+      <div class="absolute right-0 top-1/4 w-80 h-80 bg-brand-red/15 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -left-20 bottom-10 w-72 h-72 bg-brand-black/15 rounded-full blur-2xl pointer-events-none"></div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <!-- Desktop Top Mini Brand Bar inside Hero -->
+        <div class="hidden lg:flex items-center justify-between mb-12 pb-5 border-b border-brand-black/15">
+          <a href="#beranda" onclick="handleNavClick(event, 'beranda')" class="inline-flex items-center gap-3 group focus:outline-none">
+            <img 
+              src="https://i.imgur.com/tL0yndP.jpeg" 
+              alt="AIST0RE Official Logo" 
+              class="h-11 w-auto object-contain rounded-xl border-2 border-brand-black shadow-[3px_3px_0px_0px_#121212] transition-transform group-hover:scale-105"
+              onerror="this.onerror=null; this.src='assets/images/logo.png';"
+            />
+            <div>
+              <span class="font-display font-black text-lg tracking-tight text-brand-black block leading-none">AIST0RE</span>
+              <span class="text-[11px] font-bold text-brand-black/70 uppercase tracking-widest">Official Digital Hub</span>
+            </div>
+          </a>
+
+          <div class="flex items-center gap-3">
+            <span class="glass-warm-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold text-brand-black">
+              <span class="w-2 h-2 rounded-full bg-brand-red animate-pulse"></span>
+              Operasional 08.00 — 23.00 WIB
+            </span>
             <button 
               type="button"
-              onclick="scrollToSection('katalog')" 
-              class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-brand-red hover:bg-brand-redDark text-white px-7 py-3.5 rounded-xl font-black text-sm tracking-wide border-2 border-brand-black shadow-[4px_4px_0px_0px_#121212] transition-all active:scale-95 cursor-pointer"
+              onclick="scrollToSection('pemesanan')"
+              class="inline-flex items-center gap-2 bg-brand-black text-white hover:bg-brand-red border-2 border-brand-black px-5 py-2.5 rounded-full text-xs font-black uppercase tracking-wider transition-all duration-300 shadow-[3px_3px_0px_0px_#EB0505] active:scale-95 cursor-pointer"
             >
-              <span>Eksplor Layanan</span>
-              <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+              <span>Pesan Cepat</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
             </button>
-            <button 
-              type="button"
-              onclick="scrollToSection('pemesanan')" 
-              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-brand-black hover:bg-brand-cardMuted text-white border-2 border-brand-black px-7 py-3.5 rounded-xl font-bold text-sm shadow-[4px_4px_0px_0px_#EB0505] transition-all active:scale-95 cursor-pointer"
-            >
-              Form Order Langsung
-            </button>
-          </div>
-          <!-- Trust Stats -->
-          <div class="grid grid-cols-3 gap-4 pt-10 mt-10 border-t-2 border-brand-black/20 text-center lg:text-left">
-            <div>
-              <div class="font-display font-extrabold text-2xl text-brand-black">100%</div>
-              <div class="text-xs text-brand-black/75 font-bold uppercase tracking-wider">Garansi Layanan</div>
-            </div>
-            <div>
-              <div class="font-display font-extrabold text-2xl text-brand-black">&lt; 10 Mnt</div>
-              <div class="text-xs text-brand-black/75 font-bold uppercase tracking-wider">Proses Kilat</div>
-            </div>
-            <div>
-              <div class="font-display font-extrabold text-2xl text-brand-red">5.0 ★</div>
-              <div class="text-xs text-brand-black/75 font-bold uppercase tracking-wider">Kepuasan Pelanggan</div>
-            </div>
           </div>
         </div>
 
-        <!-- Geometric Hero Visual / Illustration -->
-        <div class="w-full lg:w-5/12 flex justify-center">
-          <div class="relative w-full max-w-sm">
-            <div class="absolute inset-0 bg-brand-red translate-x-3 translate-y-3 rounded-2xl"></div>
-            <div class="relative bg-brand-black text-white border-2 border-brand-black p-6 rounded-2xl shadow-2xl">
-              <div class="flex items-center justify-between border-b border-zinc-800 pb-4 mb-5">
-                <div class="flex items-center gap-2">
-                  <div class="w-3 h-3 rounded-full bg-brand-red"></div>
-                  <div class="w-3 h-3 rounded-full bg-brand-logoBg"></div>
-                  <div class="w-3 h-3 rounded-full bg-zinc-600"></div>
+        <div class="flex flex-col lg:flex-row items-center justify-between gap-12">
+          <div class="w-full lg:w-7/12 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-black text-brand-logoBg border-2 border-brand-black text-xs font-black mb-6 shadow-[3px_3px_0px_0px_#EB0505]">
+              <span class="w-2 h-2 rounded-full bg-brand-red animate-pulse"></span>
+              AIST0RE OFFICIAL DIGITAL HUB
+            </div>
+            <h1 class="font-display text-4xl sm:text-5xl md:text-6xl font-black tracking-tight leading-[1.1] text-brand-black mb-6">
+              Akses Akun Premium. <br>
+              <span class="text-brand-red underline decoration-brand-black decoration-4 underline-offset-8">Instan, Legal, Hemat.</span>
+            </h1>
+            <p class="text-base sm:text-lg text-brand-black/85 max-w-xl mx-auto lg:mx-0 mb-8 font-medium leading-relaxed">
+              Tingkatkan produktivitas desain & kreasi videomu dengan Canva Premium, Canva Private, dan CapCut Privat. Aktif kilat tanpa ribet.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+              <button 
+                type="button"
+                onclick="scrollToSection('katalog')" 
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-brand-red hover:bg-brand-redDark text-white px-7 py-3.5 rounded-xl font-black text-sm tracking-wide border-2 border-brand-black shadow-[4px_4px_0px_0px_#121212] transition-all active:scale-95 cursor-pointer"
+              >
+                <span>Eksplor Layanan</span>
+                <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+              </button>
+              <button 
+                type="button"
+                onclick="scrollToSection('pemesanan')" 
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-brand-black hover:bg-brand-cardMuted text-white border-2 border-brand-black px-7 py-3.5 rounded-xl font-bold text-sm shadow-[4px_4px_0px_0px_#EB0505] transition-all active:scale-95 cursor-pointer"
+              >
+                Form Order Langsung
+              </button>
+            </div>
+            <!-- Trust Stats -->
+            <div class="grid grid-cols-3 gap-4 pt-10 mt-10 border-t-2 border-brand-black/20 text-center lg:text-left">
+              <div>
+                <div class="font-display font-extrabold text-2xl text-brand-black">100%</div>
+                <div class="text-xs text-brand-black/75 font-bold uppercase tracking-wider">Garansi Layanan</div>
+              </div>
+              <div>
+                <div class="font-display font-extrabold text-2xl text-brand-black">&lt; 10 Mnt</div>
+                <div class="text-xs text-brand-black/75 font-bold uppercase tracking-wider">Proses Kilat</div>
+              </div>
+              <div>
+                <div class="font-display font-extrabold text-2xl text-brand-red">5.0 ★</div>
+                <div class="text-xs text-brand-black/75 font-bold uppercase tracking-wider">Kepuasan Pelanggan</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Glassmorphic Hero Live Showcase Card -->
+          <div class="w-full lg:w-5/12 flex justify-center">
+            <div class="relative w-full max-w-sm">
+              <div class="glass-dark-card text-white p-6 rounded-3xl">
+                <div class="flex items-center justify-between border-b border-brand-logoBg/15 pb-4 mb-5">
+                  <div class="flex items-center gap-2">
+                    <div class="w-3 h-3 rounded-full bg-brand-red"></div>
+                    <div class="w-3 h-3 rounded-full bg-brand-logoBg"></div>
+                    <div class="w-3 h-3 rounded-full bg-zinc-600"></div>
+                  </div>
+                  <span class="text-[11px] font-mono uppercase bg-white/10 text-brand-logoBg px-2.5 py-0.5 rounded-full font-bold border border-brand-logoBg/20">ID: AIST0RE-LIVE</span>
                 </div>
-                <span class="text-[11px] font-mono uppercase bg-zinc-800 text-brand-logoBg px-2 py-0.5 rounded font-bold">ID: AIST0RE-LIVE</span>
+                
+                <!-- Mini Cards Illustration untuk 3 Produk -->
+                <div class="space-y-3">
+                  <div 
+                    onclick="selectProductAndScroll('CANVA PREMIUM', '1 Bulan — Rp10.000', 10000)"
+                    class="glass-sub-surface p-3.5 rounded-2xl flex items-center justify-between cursor-pointer hover:border-brand-red transition-all group"
+                  >
+                    <div class="flex items-center gap-3">
+                      <div class="w-10 h-10 rounded-xl bg-brand-red text-white flex items-center justify-center font-bold font-display text-sm group-hover:scale-105 transition-transform">C</div>
+                      <div>
+                        <h4 class="text-xs font-bold text-white group-hover:text-brand-red transition-colors">Canva Premium</h4>
+                        <p class="text-[11px] text-zinc-400">Mulai Rp10.000 / bln</p>
+                      </div>
+                    </div>
+                    <span class="text-xs font-extrabold text-brand-red underline">Pilih &rarr;</span>
+                  </div>
+
+                  <div 
+                    onclick="selectProductAndScroll('CANVA PRIVATE', '1 Bulan — Rp30.000', 30000)"
+                    class="glass-sub-surface p-3.5 rounded-2xl flex items-center justify-between cursor-pointer border-brand-red/50 hover:border-brand-red transition-all group"
+                  >
+                    <div class="flex items-center gap-3">
+                      <div class="w-10 h-10 rounded-xl bg-brand-logoBg text-brand-black flex items-center justify-center font-black font-display text-sm group-hover:scale-105 transition-transform">CPV</div>
+                      <div>
+                        <div class="flex items-center gap-1.5">
+                          <h4 class="text-xs font-bold text-white group-hover:text-brand-red transition-colors">Canva Private</h4>
+                          <span class="text-[9px] font-black bg-brand-red text-white px-1.5 py-0.2 rounded">NEW</span>
+                        </div>
+                        <p class="text-[11px] text-zinc-400">Rp30.000 • Up to 100 Member</p>
+                      </div>
+                    </div>
+                    <span class="text-xs font-extrabold text-brand-red underline">Pilih &rarr;</span>
+                  </div>
+
+                  <div 
+                    onclick="selectProductAndScroll('CAPCUT PRIVAT', '1 Bulan — Rp30.000', 30000)"
+                    class="glass-sub-surface p-3.5 rounded-2xl flex items-center justify-between cursor-pointer hover:border-brand-red transition-all group"
+                  >
+                    <div class="flex items-center gap-3">
+                      <div class="w-10 h-10 rounded-xl bg-zinc-800 text-brand-logoBg border border-zinc-700 flex items-center justify-center font-bold font-display text-sm group-hover:scale-105 transition-transform">CC</div>
+                      <div>
+                        <h4 class="text-xs font-bold text-white group-hover:text-brand-red transition-colors">CapCut Pro Privat</h4>
+                        <p class="text-[11px] text-zinc-400">Mulai Rp15.000 / mgg</p>
+                      </div>
+                    </div>
+                    <span class="text-xs font-extrabold text-brand-red underline">Pilih &rarr;</span>
+                  </div>
+                </div>
+
+                <div class="mt-5 pt-4 border-t border-dashed border-brand-logoBg/20 text-center">
+                  <p class="text-[11px] text-zinc-400 mb-2">Terhubung Langsung dengan WhatsApp Admin</p>
+                  <button 
+                    type="button"
+                    onclick="openDirectWhatsApp()"
+                    class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-logoBg bg-white/5 border border-brand-logoBg/25 hover:border-brand-red px-3.5 py-1.5 rounded-full transition-all cursor-pointer"
+                  >
+                    <span class="w-2 h-2 rounded-full bg-brand-red animate-ping"></span>
+                    Admin Online • Tanya CS Sekarang
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIDEO PROMOSI (16:9 LANDSCAPE) ================= -->
+    <section id="video-promo" class="py-16 md:py-24 bg-brand-black text-white border-b-2 border-brand-black relative overflow-hidden">
+      <div class="absolute -top-24 right-1/4 w-72 h-72 bg-brand-red/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <!-- Section Header -->
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="badge-editorial text-xs font-bold uppercase text-brand-red tracking-widest bg-brand-red/20 px-3 py-1 rounded border border-brand-red/30">Official Showcase</span>
+          <h2 class="font-display text-2xl sm:text-3xl md:text-4xl font-extrabold text-white mt-3 mb-3">Tonton Video Promosi AIST0RE</h2>
+          <p class="text-zinc-400 text-xs sm:text-sm">Pelajari bagaimana layanan digital kami memberikan efisiensi & akses premium instan untuk kebutuhan harian Anda.</p>
+        </div>
+
+        <!-- Video Player Frame 16:9 Landscape dalam Glass Panel -->
+        <div class="relative mx-auto w-full max-w-4xl">
+          <div class="glass-dark-panel rounded-2xl md:rounded-3xl overflow-hidden">
+            <!-- Top Window Bar -->
+            <div class="bg-white/5 px-4 py-3 flex items-center justify-between border-b border-brand-logoBg/15">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-brand-red inline-block"></span>
+                <span class="w-3 h-3 rounded-full bg-brand-logoBg inline-block"></span>
+                <span class="w-3 h-3 rounded-full bg-zinc-600 inline-block"></span>
+              </div>
+              <div class="flex items-center gap-2 text-zinc-400 text-[11px] font-mono">
+                <i data-lucide="play-circle" class="w-3.5 h-3.5 text-brand-red"></i>
+                <span>PROMO_SHOWCASE.16X9</span>
+              </div>
+            </div>
+
+            <!-- 16:9 Aspect Ratio Responsive Wrapper -->
+            <div class="relative w-full aspect-video bg-zinc-950">
+              <iframe 
+                src="https://player.cloudinary.com/embed/?cloud_name=owpadxqj&public_id=213375158_1793427437982019&player%5Bautoplay%5D=true&player%5Bmuted%5D=true&player%5Bloop%5D=true" 
+                title="AIST0RE Video Promosi" 
+                class="absolute top-0 left-0 w-full h-full border-0" 
+                allow="autoplay; fullscreen; encrypted-media; picture-in-picture" 
+                allowfullscreen>
+              </iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= KATALOG PRODUK (3 PRODUK TERPISAH) ================= -->
+    <section id="katalog" class="py-20 md:py-28 bg-brand-logoBg bg-grid-pattern border-b-2 border-brand-black">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Title -->
+        <div class="text-center max-w-2xl mx-auto mb-16">
+          <span class="badge-editorial text-xs font-black uppercase text-brand-red tracking-widest bg-brand-black px-3 py-1 rounded">Katalog Resmi</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-black text-brand-black mt-3 mb-4">Pilihan Paket Langganan Premium</h2>
+          <p class="text-brand-black/85 text-sm sm:text-base font-medium">Pilih paket yang paling pas untuk kebutuhan kontenmu. Harga bersahabat tanpa biaya tersembunyi.</p>
+        </div>
+
+        <!-- Grid Cards: 3 Produk Terpisah -->
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-7 lg:gap-8">
+          
+          <!-- PRODUK 1: CANVA PREMIUM -->
+          <div class="glass-dark-card relative text-white rounded-3xl p-6 sm:p-7 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1.5">
+            <div>
+              <!-- Gambar Produk Canva -->
+              <div class="mb-5 overflow-hidden rounded-2xl border border-brand-logoBg/20 bg-zinc-900 aspect-video relative group">
+                <img 
+                  src="https://i.imgur.com/WeYNuVt.jpeg" 
+                  alt="Canva Premium Banner" 
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  onerror="this.onerror=null; this.src='https://placehold.co/600x338/121212/FFFFFF?text=Canva+Premium';"
+                />
+                <div class="absolute top-3 left-3">
+                  <span class="bg-brand-red text-white text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-md border border-white/20">Official Promo</span>
+                </div>
+              </div>
+
+              <div class="flex items-start justify-between gap-2 mb-4">
+                <div class="glass-sub-surface inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-brand-logoBg text-[11px] font-bold">
+                  <i data-lucide="palette" class="w-3.5 h-3.5 text-brand-red"></i>
+                  Invite Email Pribadi
+                </div>
+                <span class="bg-brand-red text-white text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded">Terpopuler</span>
               </div>
               
-              <!-- Mini Cards Illustration yang bisa diklik langsung -->
-              <div class="space-y-3">
+              <h3 class="font-display text-2xl font-black text-white mb-2">CANVA PREMIUM</h3>
+              <p class="text-xs sm:text-sm text-zinc-300 mb-5 leading-relaxed">Buka jutaan template premium, hapus latar belakang otomatis, dan akses ribuan font tanpa watermark.</p>
+              
+              <!-- Features Bullet -->
+              <ul class="space-y-2 text-xs text-zinc-300 mb-6 border-y border-dashed border-brand-logoBg/20 py-4">
+                <li class="flex items-center gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-red shrink-0"></i>
+                  <span>Export format kualitas maksimal (SVG/PNG transparan)</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-red shrink-0"></i>
+                  <span>Garansi penuh selama masa durasi aktif</span>
+                </li>
+              </ul>
+
+              <!-- Sub Tier Options -->
+              <div class="space-y-2.5 mb-6">
+                <label class="text-[11px] font-extrabold uppercase tracking-wider text-brand-logoBg block">Pilihan Paket Durasi:</label>
+                
+                <!-- Tier 1 -->
                 <div 
                   onclick="selectProductAndScroll('CANVA PREMIUM', '1 Bulan — Rp10.000', 10000)"
-                  class="p-3.5 rounded-xl border border-zinc-700 bg-brand-cardDark flex items-center justify-between cursor-pointer hover:border-brand-red transition-all group"
+                  class="glass-sub-surface p-3.5 rounded-2xl hover:border-brand-red transition-all flex items-center justify-between cursor-pointer group"
                 >
-                  <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-lg bg-brand-red text-white flex items-center justify-center font-bold font-display text-sm group-hover:scale-105 transition-transform">C</div>
-                    <div>
-                      <h4 class="text-xs font-bold text-white group-hover:text-brand-red transition-colors">Canva Pro Lifetime/Durasi</h4>
-                      <p class="text-[11px] text-zinc-400">Mulai Rp10.000 / bln</p>
-                    </div>
+                  <div>
+                    <div class="font-bold text-sm text-white group-hover:text-brand-red transition-colors">1 Bulan</div>
+                    <div class="text-[11px] text-zinc-400">Masa aktif 30 Hari</div>
                   </div>
-                  <span class="text-xs font-extrabold text-brand-red underline">Pilih &rarr;</span>
+                  <div class="text-right">
+                    <div class="font-display font-black text-base text-white">Rp10.000</div>
+                    <span class="inline-block mt-0.5 text-[11px] font-bold text-brand-logoBg underline group-hover:text-white">
+                      Pilih Paket &rarr;
+                    </span>
+                  </div>
                 </div>
 
+                <!-- Tier 2 -->
+                <div 
+                  onclick="selectProductAndScroll('CANVA PREMIUM', '6 Bulan — Rp40.000', 40000)"
+                  class="glass-sub-surface p-3.5 rounded-2xl border-brand-red/70 hover:border-brand-red flex items-center justify-between shadow-sm cursor-pointer group"
+                >
+                  <div>
+                    <div class="inline-flex items-center gap-1.5 font-bold text-sm text-white group-hover:text-brand-red transition-colors">
+                      6 Bulan
+                      <span class="text-[9px] font-black bg-brand-red text-white px-1.5 py-0.5 rounded">HEMAT</span>
+                    </div>
+                    <div class="text-[11px] text-zinc-400">Masa aktif 180 Hari</div>
+                  </div>
+                  <div class="text-right">
+                    <div class="font-display font-black text-base text-white">Rp40.000</div>
+                    <span class="inline-block mt-0.5 text-[11px] font-bold text-brand-logoBg underline group-hover:text-white">
+                      Pilih Paket &rarr;
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <button 
+              type="button"
+              onclick="selectProductAndScroll('CANVA PREMIUM', '1 Bulan — Rp10.000', 10000)"
+              class="w-full mt-2 bg-brand-red hover:bg-brand-redDark text-white font-extrabold text-xs py-3.5 rounded-xl uppercase tracking-wider transition-colors flex items-center justify-center gap-2 border border-brand-red active:scale-[0.99] cursor-pointer"
+            >
+              <span>Pesan Canva Sekarang</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <!-- PRODUK 2: CANVA PRIVATE (PRODUK BARU) -->
+          <div class="glass-dark-card relative text-white rounded-3xl p-6 sm:p-7 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1.5 ring-2 ring-brand-red/50">
+            <div>
+              <!-- Gambar Produk Canva Private -->
+              <div class="mb-5 overflow-hidden rounded-2xl border border-brand-logoBg/20 bg-zinc-900 aspect-video relative group">
+                <img 
+                  src="https://i.imgur.com/WeYNuVt.jpeg" 
+                  alt="Canva Private Account" 
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  onerror="this.onerror=null; this.src='https://placehold.co/600x338/121212/FFFFFF?text=Canva+Private';"
+                />
+                <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                  <span class="bg-brand-black/90 text-brand-logoBg text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-md border border-brand-logoBg/40">PRIVATE ACCOUNT</span>
+                </div>
+              </div>
+
+              <!-- 3 Required Badges -->
+              <div class="flex flex-wrap items-center gap-1.5 mb-4">
+                <span class="bg-brand-red text-white text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded">PRIVATE ACCOUNT</span>
+                <span class="glass-sub-surface text-brand-logoBg text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded">PREMIUM ACTIVE</span>
+                <span class="glass-sub-surface text-white text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded">UP TO 100 MEMBERS</span>
+              </div>
+              
+              <h3 class="font-display text-2xl font-black text-white mb-2">CANVA PRIVATE</h3>
+              <p class="text-xs sm:text-sm text-zinc-300 mb-5 leading-relaxed">Akun berupa email &amp; sandi, tinggal login. Fitur premium aktif dan bisa invite hingga 100 member.</p>
+              
+              <!-- Features Bullet (Sesuai Spesifikasi Factual) -->
+              <ul class="space-y-2 text-xs text-zinc-300 mb-6 border-y border-dashed border-brand-logoBg/20 py-4">
+                <li class="flex items-center gap-2.5">
+                  <i data-lucide="key-round" class="w-4 h-4 text-brand-red shrink-0"></i>
+                  <span>Akun berupa email &amp; sandi, tinggal login</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <i data-lucide="sparkles" class="w-4 h-4 text-brand-red shrink-0"></i>
+                  <span>Fitur premium aktif</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <i data-lucide="users" class="w-4 h-4 text-brand-red shrink-0"></i>
+                  <span>Bisa invite hingga 100 member</span>
+                </li>
+              </ul>
+
+              <!-- Sub Tier Option (1 Bulan — Rp30.000) -->
+              <div class="space-y-2.5 mb-6">
+                <label class="text-[11px] font-extrabold uppercase tracking-wider text-brand-logoBg block">Paket Tersedia:</label>
+                
+                <div 
+                  onclick="selectProductAndScroll('CANVA PRIVATE', '1 Bulan — Rp30.000', 30000)"
+                  class="glass-sub-surface p-4 rounded-2xl border-brand-red/70 hover:border-brand-red transition-all flex items-center justify-between cursor-pointer group"
+                >
+                  <div>
+                    <div class="inline-flex items-center gap-1.5 font-bold text-sm text-white group-hover:text-brand-red transition-colors">
+                      1 Bulan
+                      <span class="text-[9px] font-black bg-brand-red text-white px-1.5 py-0.5 rounded">PRIVATE</span>
+                    </div>
+                    <div class="text-[11px] text-zinc-400 mt-0.5">Email &amp; sandi siap login</div>
+                  </div>
+                  <div class="text-right">
+                    <div class="font-display font-black text-lg text-white">Rp30.000</div>
+                    <span class="inline-block mt-0.5 text-[11px] font-bold text-brand-logoBg underline group-hover:text-white">
+                      Pilih Paket &rarr;
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <button 
+              type="button"
+              onclick="selectProductAndScroll('CANVA PRIVATE', '1 Bulan — Rp30.000', 30000)"
+              class="w-full mt-2 bg-brand-red hover:bg-brand-redDark text-white font-extrabold text-xs py-3.5 rounded-xl uppercase tracking-wider transition-colors flex items-center justify-center gap-2 border border-brand-red active:scale-[0.99] cursor-pointer"
+            >
+              <span>PESAN CANVA PRIVATE</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <!-- PRODUK 3: CAPCUT PRIVAT -->
+          <div class="glass-dark-card relative text-white rounded-3xl p-6 sm:p-7 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1.5 md:col-span-2 xl:col-span-1">
+            <div>
+              <!-- Gambar Produk CapCut -->
+              <div class="mb-5 overflow-hidden rounded-2xl border border-brand-logoBg/20 bg-zinc-900 aspect-video relative group">
+                <img 
+                  src="https://i.imgur.com/frNlDud.jpeg" 
+                  alt="CapCut Privat Banner" 
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  onerror="this.onerror=null; this.src='https://placehold.co/600x338/121212/FFFFFF?text=CapCut+Privat';"
+                />
+                <div class="absolute top-3 left-3">
+                  <span class="bg-brand-red text-white text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-md border border-white/20">Official Promo</span>
+                </div>
+              </div>
+
+              <div class="flex items-start justify-between gap-2 mb-4">
+                <div class="glass-sub-surface inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-brand-logoBg text-[11px] font-bold">
+                  <i data-lucide="video" class="w-3.5 h-3.5 text-brand-red"></i>
+                  Video Editor Eksklusif
+                </div>
+                <span class="glass-sub-surface text-brand-logoBg text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded">Privat &amp; Stabil</span>
+              </div>
+              
+              <h3 class="font-display text-2xl font-black text-white mb-2">CAPCUT PRIVAT</h3>
+              <p class="text-xs sm:text-sm text-zinc-300 mb-5 leading-relaxed">Nikmati semua efek transisi viral, auto-caption akurat, cloud storage, dan ekspor 4K tanpa watermark.</p>
+              
+              <!-- Features Bullet -->
+              <ul class="space-y-2 text-xs text-zinc-300 mb-6 border-y border-dashed border-brand-logoBg/20 py-4">
+                <li class="flex items-center gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-red shrink-0"></i>
+                  <span>Fitur Akun Privat (Bukan sharing campur aduk)</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-red shrink-0"></i>
+                  <span>Dukungan PC/Mac &amp; Smartphone (Android/iOS)</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-red shrink-0"></i>
+                  <span>Fitur AI Script, Enhancer &amp; Voiceover Pro</span>
+                </li>
+              </ul>
+
+              <!-- Sub Tier Options -->
+              <div class="space-y-2.5 mb-6">
+                <label class="text-[11px] font-extrabold uppercase tracking-wider text-brand-logoBg block">Pilihan Paket Durasi:</label>
+                
+                <!-- Tier 1 -->
+                <div 
+                  onclick="selectProductAndScroll('CAPCUT PRIVAT', '1 Minggu — Rp15.000', 15000)"
+                  class="glass-sub-surface p-3.5 rounded-2xl hover:border-brand-red transition-all flex items-center justify-between cursor-pointer group"
+                >
+                  <div>
+                    <div class="font-bold text-sm text-white group-hover:text-brand-red transition-colors">1 Minggu</div>
+                    <div class="text-[11px] text-zinc-400">Masa aktif 7 Hari (Uji Coba)</div>
+                  </div>
+                  <div class="text-right">
+                    <div class="font-display font-black text-base text-white">Rp15.000</div>
+                    <span class="inline-block mt-0.5 text-[11px] font-bold text-brand-logoBg underline group-hover:text-white">
+                      Pilih Paket &rarr;
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Tier 2 -->
                 <div 
                   onclick="selectProductAndScroll('CAPCUT PRIVAT', '1 Bulan — Rp30.000', 30000)"
-                  class="p-3.5 rounded-xl border border-zinc-700 bg-brand-cardDark flex items-center justify-between cursor-pointer hover:border-brand-red transition-all group"
+                  class="glass-sub-surface p-3.5 rounded-2xl border-brand-red/70 hover:border-brand-red flex items-center justify-between shadow-sm cursor-pointer group"
                 >
-                  <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-lg bg-zinc-800 text-brand-logoBg border border-zinc-700 flex items-center justify-center font-bold font-display text-sm group-hover:scale-105 transition-transform">CP</div>
-                    <div>
-                      <h4 class="text-xs font-bold text-white group-hover:text-brand-red transition-colors">CapCut Pro Privat</h4>
-                      <p class="text-[11px] text-zinc-400">Mulai Rp15.000 / mgg</p>
+                  <div>
+                    <div class="inline-flex items-center gap-1.5 font-bold text-sm text-white group-hover:text-brand-red transition-colors">
+                      1 Bulan
+                      <span class="text-[9px] font-black bg-brand-red text-white px-1.5 py-0.5 rounded">FAVORIT</span>
                     </div>
+                    <div class="text-[11px] text-zinc-400">Masa aktif 30 Hari Penuh</div>
                   </div>
-                  <span class="text-xs font-extrabold text-brand-red underline">Pilih &rarr;</span>
+                  <div class="text-right">
+                    <div class="font-display font-black text-base text-white">Rp30.000</div>
+                    <span class="inline-block mt-0.5 text-[11px] font-bold text-brand-logoBg underline group-hover:text-white">
+                      Pilih Paket &rarr;
+                    </span>
+                  </div>
                 </div>
               </div>
+            </div>
 
-              <div class="mt-5 pt-4 border-t border-dashed border-zinc-800 text-center">
-                <p class="text-[11px] text-zinc-400 mb-2">Terhubung Langsung dengan WhatsApp Admin</p>
-                <button 
-                  type="button"
-                  onclick="openDirectWhatsApp()"
-                  class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-logoBg bg-zinc-900 border border-zinc-700 hover:border-brand-red px-3 py-1.5 rounded-full transition-all cursor-pointer"
+            <button 
+              type="button"
+              onclick="selectProductAndScroll('CAPCUT PRIVAT', '1 Bulan — Rp30.000', 30000)"
+              class="w-full mt-2 bg-brand-red hover:bg-brand-redDark text-white font-extrabold text-xs py-3.5 rounded-xl uppercase tracking-wider transition-colors flex items-center justify-center gap-2 border border-brand-red active:scale-[0.99] cursor-pointer"
+            >
+              <span>Pesan CapCut Sekarang</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FORM PEMESANAN VIA WHATSAPP ================= -->
+    <section id="pemesanan" class="py-20 md:py-28 bg-brand-logoBg border-b-2 border-brand-black">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="glass-dark-panel text-white rounded-3xl p-6 sm:p-10">
+          <div class="text-center max-w-xl mx-auto mb-8">
+            <span class="text-xs font-black uppercase tracking-widest text-brand-red bg-white/5 px-3 py-1 rounded border border-brand-red/30">Checkout Langsung</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mt-2">Formulir Pesanan AIST0RE</h2>
+            <p class="text-zinc-300 text-xs sm:text-sm mt-1">Lengkapi data berikut untuk menampilkan QRIS pembayaran &amp; melanjutkan konfirmasi otomatis ke WhatsApp Admin.</p>
+          </div>
+
+          <form id="orderForm" onsubmit="handleOrderSubmit(event)" class="space-y-6">
+            <!-- Input Nama -->
+            <div>
+              <label for="buyerName" class="block text-xs font-bold uppercase tracking-wider text-brand-logoBg mb-2">
+                Nama Lengkap Anda <span class="text-brand-red">*</span>
+              </label>
+              <input 
+                type="text" 
+                id="buyerName" 
+                name="buyerName" 
+                required
+                placeholder="Contoh: Rian Pratama"
+                class="w-full px-4 py-3.5 rounded-xl border border-brand-logoBg/25 bg-white/5 text-white placeholder:text-zinc-500 focus:border-brand-red focus:bg-white/10 focus:ring-0 focus:outline-none text-sm transition font-medium"
+              />
+            </div>
+
+            <!-- Select Produk & Paket -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label for="productSelect" class="block text-xs font-bold uppercase tracking-wider text-brand-logoBg mb-2">
+                  Pilih Produk <span class="text-brand-red">*</span>
+                </label>
+                <select 
+                  id="productSelect" 
+                  name="productSelect" 
+                  onchange="handleProductChange()" 
+                  required
+                  class="w-full px-4 py-3.5 rounded-xl border border-brand-logoBg/25 bg-zinc-900 text-white focus:border-brand-red focus:ring-0 focus:outline-none text-sm font-medium"
                 >
-                  <span class="w-2 h-2 rounded-full bg-brand-red animate-ping"></span>
-                  Admin Online • Tanya CS Sekarang
-                </button>
+                  <option value="" disabled selected class="text-zinc-400">-- Pilih Produk Layanan --</option>
+                  <option value="CANVA PREMIUM">CANVA PREMIUM</option>
+                  <option value="CANVA PRIVATE">CANVA PRIVATE</option>
+                  <option value="CAPCUT PRIVAT">CAPCUT PRIVAT</option>
+                </select>
               </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- ================= VIDEO PROMOSI (16:9 LANDSCAPE) ================= -->
-  <section id="video-promo" class="py-16 md:py-24 bg-brand-black text-white border-b-2 border-brand-black">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- Section Header -->
-      <div class="text-center max-w-2xl mx-auto mb-10">
-        <span class="badge-editorial text-xs font-bold uppercase text-brand-red tracking-widest bg-brand-red/20 px-3 py-1 rounded border border-brand-red/30">Official Showcase</span>
-        <h2 class="font-display text-2xl sm:text-3xl md:text-4xl font-extrabold text-white mt-3 mb-3">Tonton Video Promosi AIST0RE</h2>
-        <p class="text-zinc-400 text-xs sm:text-sm">Pelajari bagaimana layanan digital kami memberikan efisiensi & akses premium instan untuk kebutuhan harian Anda.</p>
-      </div>
-
-      <!-- Video Player Frame 16:9 Landscape -->
-      <div class="relative mx-auto w-full max-w-4xl">
-        <!-- Shadow Accent Box -->
-        <div class="absolute inset-0 bg-brand-red translate-x-3 translate-y-3 sm:translate-x-4 sm:translate-y-4 rounded-2xl md:rounded-3xl"></div>
-        
-        <!-- Video Container -->
-        <div class="relative bg-zinc-950 rounded-2xl md:rounded-3xl border-2 sm:border-3 border-brand-logoBg overflow-hidden shadow-2xl">
-          <!-- Top Window Bar -->
-          <div class="bg-brand-cardDark px-4 py-3 flex items-center justify-between border-b border-zinc-800">
-            <div class="flex items-center gap-2">
-              <span class="w-3 h-3 rounded-full bg-brand-red inline-block"></span>
-              <span class="w-3 h-3 rounded-full bg-brand-logoBg inline-block"></span>
-              <span class="w-3 h-3 rounded-full bg-zinc-600 inline-block"></span>
-            </div>
-            <div class="flex items-center gap-2 text-zinc-400 text-[11px] font-mono">
-              <i data-lucide="play-circle" class="w-3.5 h-3.5 text-brand-red"></i>
-              <span>PROMO_SHOWCASE.16X9</span>
-            </div>
-          </div>
-
-          <!-- 16:9 Aspect Ratio Responsive Wrapper -->
-          <div class="relative w-full aspect-video bg-zinc-950">
-            <iframe 
-              src="https://player.cloudinary.com/embed/?cloud_name=owpadxqj&public_id=213375158_1793427437982019&player%5Bautoplay%5D=true&player%5Bmuted%5D=true&player%5Bloop%5D=true" 
-              title="AIST0RE Video Promosi" 
-              class="absolute top-0 left-0 w-full h-full border-0" 
-              allow="autoplay; fullscreen; encrypted-media; picture-in-picture" 
-              allowfullscreen>
-            </iframe>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= KATALOG PRODUK ================= -->
-  <section id="katalog" class="py-20 md:py-28 bg-brand-logoBg border-b-2 border-brand-black">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- Section Title -->
-      <div class="text-center max-w-2xl mx-auto mb-16">
-        <span class="badge-editorial text-xs font-black uppercase text-brand-red tracking-widest bg-brand-black px-3 py-1 rounded">Katalog Resmi</span>
-        <h2 class="font-display text-3xl sm:text-4xl font-black text-brand-black mt-3 mb-4">Pilihan Paket Langganan Premium</h2>
-        <p class="text-brand-black/85 text-sm sm:text-base font-medium">Pilih paket yang paling pas untuk kebutuhan kontenmu. Harga bersahabat tanpa biaya tersembunyi.</p>
-      </div>
-
-      <!-- Grid Cards -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
-        
-        <!-- PRODUK 1: CANVA PREMIUM -->
-        <div class="relative bg-brand-black text-white rounded-2xl border-2 border-brand-black p-6 sm:p-8 flex flex-col justify-between shadow-[8px_8px_0px_0px_#EB0505] transition-transform hover:-translate-y-1">
-          <div>
-            <!-- Gambar Produk Canva -->
-            <div class="mb-5 overflow-hidden rounded-xl border-2 border-zinc-700 bg-zinc-900 aspect-video relative group">
-              <img 
-                src="https://i.imgur.com/WeYNuVt.jpeg" 
-                alt="Canva Premium Banner" 
-                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                onerror="this.onerror=null; this.src='https://placehold.co/600x338/121212/FFFFFF?text=Canva+Premium';"
-              />
-              <div class="absolute top-3 left-3">
-                <span class="bg-brand-red text-white text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-md border border-white/20">Official Promo</span>
+              <!-- Select Paket -->
+              <div>
+                <label for="packageSelect" class="block text-xs font-bold uppercase tracking-wider text-brand-logoBg mb-2">
+                  Pilihan Durasi / Paket <span class="text-brand-red">*</span>
+                </label>
+                <select 
+                  id="packageSelect" 
+                  name="packageSelect" 
+                  required
+                  class="w-full px-4 py-3.5 rounded-xl border border-brand-logoBg/25 bg-zinc-900 text-white focus:border-brand-red focus:ring-0 focus:outline-none text-sm font-medium"
+                >
+                  <option value="" disabled selected class="text-zinc-400">-- Pilih Produk Dulu --</option>
+                </select>
               </div>
             </div>
 
-            <div class="flex items-start justify-between mb-4">
-              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-zinc-800 border border-zinc-700 text-brand-logoBg text-xs font-bold">
-                <i data-lucide="palette" class="w-3.5 h-3.5 text-brand-red"></i>
-                Desain Grafis & Presentasi
-              </div>
-              <span class="bg-brand-red text-white text-[11px] font-black uppercase tracking-wider px-2.5 py-1 rounded">Terpopuler</span>
-            </div>
-            
-            <h3 class="font-display text-2xl sm:text-3xl font-black text-white mb-2">CANVA PREMIUM</h3>
-            <p class="text-sm text-zinc-300 mb-6">Buka jutaan template premium, hapus latar belakang otomatis, dan akses ribuan font tanpa watermark.</p>
-            
-            <!-- Features Bullet -->
-            <ul class="space-y-2.5 text-xs sm:text-sm text-zinc-300 mb-8 border-y border-dashed border-zinc-800 py-4">
-              <li class="flex items-center gap-2.5">
-                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-red shrink-0"></i>
-                <span>Brand Kit & Magic Resize fitur aktif</span>
-              </li>
-              <li class="flex items-center gap-2.5">
-                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-red shrink-0"></i>
-                <span>Export format kualitas maksimal (SVG/PNG transparan)</span>
-              </li>
-              <li class="flex items-center gap-2.5">
-                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-red shrink-0"></i>
-                <span>Garansi penuh selama masa durasi aktif</span>
-              </li>
-            </ul>
-
-            <!-- Sub Tier Options -->
-            <div class="space-y-3 mb-6">
-              <label class="text-xs font-extrabold uppercase tracking-wider text-brand-logoBg">Pilihan Paket Durasi:</label>
-              
-              <!-- Tier 1 -->
-              <div 
-                onclick="selectProductAndScroll('CANVA PREMIUM', '1 Bulan — Rp10.000', 10000)"
-                class="p-4 rounded-xl border-2 border-zinc-700 hover:border-brand-red transition-all flex items-center justify-between bg-zinc-900 cursor-pointer group"
-              >
-                <div>
-                  <div class="font-bold text-sm text-white group-hover:text-brand-red transition-colors">1 Bulan</div>
-                  <div class="text-xs text-zinc-400">Masa aktif 30 Hari</div>
-                </div>
-                <div class="text-right">
-                  <div class="font-display font-black text-lg text-brand-red">Rp10.000</div>
-                  <span class="inline-block mt-1 text-xs font-bold text-brand-logoBg underline group-hover:text-white">
-                    Pilih Paket &rarr;
-                  </span>
-                </div>
-              </div>
-
-              <!-- Tier 2 -->
-              <div 
-                onclick="selectProductAndScroll('CANVA PREMIUM', '6 Bulan — Rp40.000', 40000)"
-                class="p-4 rounded-xl border-2 border-brand-red bg-zinc-900 flex items-center justify-between shadow-sm cursor-pointer group"
-              >
-                <div>
-                  <div class="inline-flex items-center gap-1.5 font-bold text-sm text-white group-hover:text-brand-red transition-colors">
-                    6 Bulan
-                    <span class="text-[10px] font-black bg-brand-red text-white px-1.5 py-0.5 rounded">LEBIH HEMAT</span>
-                  </div>
-                  <div class="text-xs text-zinc-400">Masa aktif 180 Hari</div>
-                </div>
-                <div class="text-right">
-                  <div class="font-display font-black text-lg text-brand-red">Rp40.000</div>
-                  <span class="inline-block mt-1 text-xs font-bold text-brand-logoBg underline group-hover:text-white">
-                    Pilih Paket &rarr;
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <button 
-            type="button"
-            onclick="selectProductAndScroll('CANVA PREMIUM', '1 Bulan — Rp10.000', 10000)"
-            class="w-full mt-4 bg-brand-red hover:bg-brand-redDark text-white font-extrabold text-xs sm:text-sm py-3.5 rounded-xl uppercase tracking-wider transition-colors flex items-center justify-center gap-2 border-2 border-brand-red active:scale-[0.99] cursor-pointer"
-          >
-            <span>Pesan Canva Sekarang</span>
-            <i data-lucide="arrow-right" class="w-4 h-4"></i>
-          </button>
-        </div>
-
-        <!-- PRODUK 2: CAPCUT PRIVAT -->
-        <div class="relative bg-brand-black text-white rounded-2xl border-2 border-brand-black p-6 sm:p-8 flex flex-col justify-between shadow-[8px_8px_0px_0px_#EB0505] transition-transform hover:-translate-y-1">
-          <div>
-            <!-- Gambar Produk CapCut -->
-            <div class="mb-5 overflow-hidden rounded-xl border-2 border-zinc-700 bg-zinc-900 aspect-video relative group">
-              <img 
-                src="https://i.imgur.com/frNlDud.jpeg" 
-                alt="CapCut Privat Banner" 
-                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                onerror="this.onerror=null; this.src='https://placehold.co/600x338/121212/FFFFFF?text=CapCut+Privat';"
-              />
-              <div class="absolute top-3 left-3">
-                <span class="bg-brand-red text-white text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-md border border-white/20">Official Promo</span>
-              </div>
-            </div>
-
-            <div class="flex items-start justify-between mb-4">
-              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-zinc-800 border border-zinc-700 text-brand-logoBg text-xs font-bold">
-                <i data-lucide="video" class="w-3.5 h-3.5 text-brand-red"></i>
-                Video Editor Eksklusif
-              </div>
-              <span class="bg-zinc-800 text-brand-logoBg border border-zinc-600 text-[11px] font-black uppercase tracking-wider px-2.5 py-1 rounded">Privat & Stabil</span>
-            </div>
-            
-            <h3 class="font-display text-2xl sm:text-3xl font-black text-white mb-2">CAPCUT PRIVAT</h3>
-            <p class="text-sm text-zinc-300 mb-6">Nikmati semua efek transisi viral, auto-caption akurat, cloud storage, dan ekspor 4K tanpa watermark.</p>
-            
-            <!-- Features Bullet -->
-            <ul class="space-y-2.5 text-xs sm:text-sm text-zinc-300 mb-8 border-y border-dashed border-zinc-800 py-4">
-              <li class="flex items-center gap-2.5">
-                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-red shrink-0"></i>
-                <span>Fitur Akun Privat (Bukan sharing campur aduk)</span>
-              </li>
-              <li class="flex items-center gap-2.5">
-                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-red shrink-0"></i>
-                <span>Dukungan PC/Mac & Smartphone (Android/iOS)</span>
-              </li>
-              <li class="flex items-center gap-2.5">
-                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-red shrink-0"></i>
-                <span>Fitur AI Script, Enhancer & Voiceover Pro</span>
-              </li>
-            </ul>
-
-            <!-- Sub Tier Options -->
-            <div class="space-y-3 mb-6">
-              <label class="text-xs font-extrabold uppercase tracking-wider text-brand-logoBg">Pilihan Paket Durasi:</label>
-              
-              <!-- Tier 1 -->
-              <div 
-                onclick="selectProductAndScroll('CAPCUT PRIVAT', '1 Minggu — Rp15.000', 15000)"
-                class="p-4 rounded-xl border-2 border-zinc-700 hover:border-brand-red transition-all flex items-center justify-between bg-zinc-900 cursor-pointer group"
-              >
-                <div>
-                  <div class="font-bold text-sm text-white group-hover:text-brand-red transition-colors">1 Minggu</div>
-                  <div class="text-xs text-zinc-400">Masa aktif 7 Hari (Cocok Uji Coba)</div>
-                </div>
-                <div class="text-right">
-                  <div class="font-display font-black text-lg text-brand-red">Rp15.000</div>
-                  <span class="inline-block mt-1 text-xs font-bold text-brand-logoBg underline group-hover:text-white">
-                    Pilih Paket &rarr;
-                  </span>
-                </div>
-              </div>
-
-              <!-- Tier 2 -->
-              <div 
-                onclick="selectProductAndScroll('CAPCUT PRIVAT', '1 Bulan — Rp30.000', 30000)"
-                class="p-4 rounded-xl border-2 border-brand-red bg-zinc-900 flex items-center justify-between shadow-sm cursor-pointer group"
-              >
-                <div>
-                  <div class="inline-flex items-center gap-1.5 font-bold text-sm text-white group-hover:text-brand-red transition-colors">
-                    1 Bulan
-                    <span class="text-[10px] font-black bg-brand-red text-white px-1.5 py-0.5 rounded">PALING DICARI</span>
-                  </div>
-                  <div class="text-xs text-zinc-400">Masa aktif 30 Hari Penuh</div>
-                </div>
-                <div class="text-right">
-                  <div class="font-display font-black text-lg text-brand-red">Rp30.000</div>
-                  <span class="inline-block mt-1 text-xs font-bold text-brand-logoBg underline group-hover:text-white">
-                    Pilih Paket &rarr;
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <button 
-            type="button"
-            onclick="selectProductAndScroll('CAPCUT PRIVAT', '1 Bulan — Rp30.000', 30000)"
-            class="w-full mt-4 bg-brand-red hover:bg-brand-redDark text-white font-extrabold text-xs sm:text-sm py-3.5 rounded-xl uppercase tracking-wider transition-colors flex items-center justify-center gap-2 border-2 border-brand-red active:scale-[0.99] cursor-pointer"
-          >
-            <span>Pesan CapCut Sekarang</span>
-            <i data-lucide="arrow-right" class="w-4 h-4"></i>
-          </button>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= FORM PEMESANAN VIA WHATSAPP ================= -->
-  <section id="pemesanan" class="py-20 md:py-28 bg-brand-logoBg border-b-2 border-brand-black">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <div class="bg-brand-black text-white border-2 border-brand-black rounded-3xl p-6 sm:p-10 shadow-[10px_10px_0px_0px_#EB0505]">
-        <div class="text-center max-w-xl mx-auto mb-8">
-          <span class="text-xs font-black uppercase tracking-widest text-brand-red bg-zinc-900 px-3 py-1 rounded border border-brand-red/30">Checkout Langsung</span>
-          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mt-2">Formulir Pesanan AIST0RE</h2>
-          <p class="text-zinc-300 text-xs sm:text-sm mt-1">Lengkapi data berikut untuk melanjutkan konfirmasi otomatis ke WhatsApp Admin kami.</p>
-        </div>
-
-        <form id="orderForm" onsubmit="handleOrderSubmit(event)" class="space-y-6">
-          <!-- Input Nama -->
-          <div>
-            <label for="buyerName" class="block text-xs font-bold uppercase tracking-wider text-brand-logoBg mb-2">
-              Nama Lengkap Anda <span class="text-brand-red">*</span>
-            </label>
-            <input 
-              type="text" 
-              id="buyerName" 
-              name="buyerName" 
-              required
-              placeholder="Contoh: Rian Pratama"
-              class="w-full px-4 py-3 rounded-xl border-2 border-zinc-700 bg-zinc-900 text-white placeholder:text-zinc-500 focus:border-brand-red focus:ring-0 focus:outline-none text-sm transition font-medium"
-            />
-          </div>
-
-          <!-- Select Produk -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <label for="productSelect" class="block text-xs font-bold uppercase tracking-wider text-brand-logoBg mb-2">
-                Pilih Produk <span class="text-brand-red">*</span>
+            <!-- Catatan / Email Dinamis (Hanya Wajib untuk CANVA PREMIUM) -->
+            <div id="emailContainer">
+              <label for="buyerEmail" class="block text-xs font-bold uppercase tracking-wider text-brand-logoBg mb-2">
+                <span id="emailLabelText">Email Akun Canva</span> <span id="emailRequiredBadge" class="text-brand-red">*</span>
               </label>
-              <select 
-                id="productSelect" 
-                name="productSelect" 
-                onchange="handleProductChange()" 
-                required
-                class="w-full px-4 py-3 rounded-xl border-2 border-zinc-700 bg-zinc-900 text-white focus:border-brand-red focus:ring-0 focus:outline-none text-sm font-medium"
-              >
-                <option value="" disabled selected class="text-zinc-400">-- Pilih Produk Layanan --</option>
-                <option value="CANVA PREMIUM">CANVA PREMIUM</option>
-                <option value="CAPCUT PRIVAT">CAPCUT PRIVAT</option>
-              </select>
+              <input 
+                type="email" 
+                id="buyerEmail" 
+                name="buyerEmail" 
+                placeholder="nama@gmail.com (Wajib untuk invite Canva Pro)"
+                class="w-full px-4 py-3.5 rounded-xl border border-brand-logoBg/25 bg-white/5 text-white placeholder:text-zinc-500 focus:border-brand-red focus:bg-white/10 focus:ring-0 focus:outline-none text-sm font-medium"
+              />
+              <p id="emailHelpText" class="text-[11px] text-zinc-400 mt-1.5">
+                Email Canva aktif Anda (tanpa password) untuk dikirimkan undangan tim Pro resmi.
+              </p>
             </div>
 
-            <!-- Select Paket -->
-            <div>
-              <label for="packageSelect" class="block text-xs font-bold uppercase tracking-wider text-brand-logoBg mb-2">
-                Pilihan Durasi / Paket <span class="text-brand-red">*</span>
-              </label>
-              <select 
-                id="packageSelect" 
-                name="packageSelect" 
-                required
-                class="w-full px-4 py-3 rounded-xl border-2 border-zinc-700 bg-zinc-900 text-white focus:border-brand-red focus:ring-0 focus:outline-none text-sm font-medium"
-              >
-                <option value="" disabled selected class="text-zinc-400">-- Pilih Produk Dulu --</option>
-              </select>
+            <!-- Info Penyerahan Akun untuk Produk Private (CANVA PRIVATE & CAPCUT PRIVAT) -->
+            <div id="privateAccountNotice" class="hidden glass-sub-surface p-4 rounded-xl border-brand-logoBg/25 text-xs text-zinc-200 flex items-start gap-3">
+              <i data-lucide="key-round" class="w-4 h-4 text-brand-red shrink-0 mt-0.5"></i>
+              <div id="privateAccountNoticeText">
+                Kredensial akun (email &amp; sandi siap login) akan diberikan oleh Admin melalui WhatsApp setelah pembayaran QRIS dikonfirmasi.
+              </div>
             </div>
-          </div>
 
-          <!-- Catatan / Email Dinamis -->
-          <div id="emailContainer">
-            <label for="buyerEmail" class="block text-xs font-bold uppercase tracking-wider text-brand-logoBg mb-2">
-              <span id="emailLabelText">Email Akun Canva</span> <span id="emailRequiredBadge" class="text-brand-red">*</span>
-            </label>
-            <input 
-              type="email" 
-              id="buyerEmail" 
-              name="buyerEmail" 
-              placeholder="nama@gmail.com (Wajib untuk invite Canva Pro)"
-              class="w-full px-4 py-3 rounded-xl border-2 border-zinc-700 bg-zinc-900 text-white placeholder:text-zinc-500 focus:border-brand-red focus:ring-0 focus:outline-none text-sm font-medium"
-            />
-            <p id="emailHelpText" class="text-[11px] text-zinc-400 mt-1.5">
-              Email Canva aktif Anda (tanpa password) untuk dikirimkan undangan tim Pro resmi.
+            <!-- Order Summary Box -->
+            <div id="summaryCard" class="hidden glass-sub-surface p-4 rounded-xl space-y-2">
+              <div class="flex items-center justify-between text-xs text-zinc-400">
+                <span>Produk &amp; Paket Terpilih:</span>
+                <span id="summaryProductText" class="font-bold text-white">-</span>
+              </div>
+              <div class="flex items-center justify-between text-xs sm:text-sm border-t border-brand-logoBg/15 pt-2">
+                <span class="text-zinc-300 font-semibold">Total Pembayaran:</span>
+                <span id="priceDisplay" class="font-display font-extrabold text-lg text-white">Rp0</span>
+              </div>
+            </div>
+
+            <!-- Notification Toast Box -->
+            <div id="validationNotice" class="hidden text-xs text-brand-red bg-zinc-900 p-3 rounded-lg border border-brand-red"></div>
+
+            <!-- Tombol Submit -->
+            <button 
+              type="submit" 
+              id="submitOrderBtn"
+              class="w-full bg-brand-red hover:bg-brand-redDark text-white py-4 px-6 rounded-xl font-black uppercase text-sm tracking-wider shadow-lg shadow-brand-red/30 transition-all flex items-center justify-center gap-2 group active:scale-[0.99] border border-brand-red cursor-pointer"
+            >
+              <i data-lucide="qr-code" class="w-5 h-5 transition-transform group-hover:scale-110"></i>
+              <span>Konfirmasi Pesanan &amp; Bayar QRIS</span>
+            </button>
+
+            <p class="text-center text-[11px] text-zinc-400">
+              QRIS pembayaran sesuai produk pilihan dan detail pesanan akan otomatis tampil sebelum lanjut ke WhatsApp.
+            </p>
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= KEUNGGULAN (3 VALUE PROPOSITIONS) ================= -->
+    <section id="keunggulan" class="py-20 md:py-28 bg-brand-black text-white border-b-2 border-brand-black relative overflow-hidden">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+          <span class="badge-editorial text-xs font-black uppercase text-brand-red tracking-widest bg-white/5 px-3 py-1 rounded border border-brand-red/30">Standar Layanan</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-3 mb-4">Mengapa Memilih AIST0RE?</h2>
+          <p class="text-zinc-300 text-sm sm:text-base">Komitmen kami memberikan kenyamanan transaksi dan jaminan akses akun berkualitas terbaik.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          
+          <!-- Nilai 1 -->
+          <div class="glass-dark-card p-8 rounded-3xl transition-transform duration-300 hover:-translate-y-1">
+            <div class="w-12 h-12 rounded-xl bg-brand-red text-white flex items-center justify-center font-bold mb-6 shadow-[0_0_20px_rgba(235,5,5,0.4)]">
+              <i data-lucide="tag" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-3">Harga Terjangkau</h3>
+            <p class="text-sm text-zinc-300 leading-relaxed">
+              Mulai dari Rp10.000 saja, Anda sudah bisa menikmati fitur kreasi profesional tanpa harus membayar biaya bulanan internasional yang mahal.
             </p>
           </div>
 
-          <!-- Order Summary Box -->
-          <div id="summaryCard" class="hidden p-4 rounded-xl bg-zinc-900 border border-zinc-800">
-            <div class="flex items-center justify-between text-xs sm:text-sm">
-              <span class="text-zinc-300">Total Pembayaran:</span>
-              <span id="priceDisplay" class="font-display font-extrabold text-base text-brand-red">Rp0</span>
+          <!-- Nilai 2 -->
+          <div class="glass-dark-card p-8 rounded-3xl transition-transform duration-300 hover:-translate-y-1" style="box-shadow: 8px 8px 0px 0px #CBC5A0, 0 20px 40px -15px rgba(18, 18, 18, 0.45);">
+            <div class="w-12 h-12 rounded-xl bg-brand-logoBg text-brand-black flex items-center justify-center font-bold mb-6">
+              <i data-lucide="zap" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-3">Pemesanan Mudah</h3>
+            <p class="text-sm text-zinc-300 leading-relaxed">
+              Tidak perlu registrasi rumit atau proses berbelit-belit. Cukup pilih paket, isi form, dan langsung konfirmasi secara instan lewat WhatsApp.
+            </p>
+          </div>
+
+          <!-- Nilai 3 -->
+          <div class="glass-dark-card p-8 rounded-3xl transition-transform duration-300 hover:-translate-y-1">
+            <div class="w-12 h-12 rounded-xl bg-brand-red text-white flex items-center justify-center font-bold mb-6 shadow-[0_0_20px_rgba(235,5,5,0.4)]">
+              <i data-lucide="smile" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-3">Pelayanan Ramah</h3>
+            <p class="text-sm text-zinc-300 leading-relaxed">
+              Admin kami siap mendampingi proses aktivasi akun hingga berhasil digunakan, lengkap dengan panduan lengkap dan garansi responsif.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CARA PESAN ================= -->
+    <section id="cara-pesan" class="py-16 md:py-20 bg-brand-logoBg bg-grid-pattern border-b-2 border-brand-black">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-8 mb-12">
+          <div>
+            <span class="badge-editorial text-xs font-black uppercase text-brand-red tracking-widest bg-brand-black px-3 py-1 rounded">3 Langkah Singkat</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-brand-black mt-2">Alur Pemesanan Cepat</h2>
+          </div>
+          <p class="text-xs sm:text-sm text-brand-black/80 font-medium max-w-md">Proses tervalidasi langsung dalam genggaman Anda. Dikerjakan segera setelah konfirmasi masuk.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+          <div 
+            onclick="scrollToSection('katalog')" 
+            class="glass-dark-card text-white p-6 rounded-2xl cursor-pointer hover:border-brand-red transition-all duration-300 hover:-translate-y-1"
+          >
+            <div class="font-display font-black text-2xl text-brand-red mb-2">01</div>
+            <h4 class="font-bold text-base mb-1">Pilih Produk &amp; Paket</h4>
+            <p class="text-xs text-zinc-300 leading-relaxed">Tentukan langganan Canva Premium, Canva Private, atau CapCut Privat sesuai durasi yang dibutuhkan.</p>
+          </div>
+          <div 
+            onclick="scrollToSection('pemesanan')" 
+            class="glass-dark-card text-white p-6 rounded-2xl cursor-pointer hover:border-brand-red transition-all duration-300 hover:-translate-y-1"
+          >
+            <div class="font-display font-black text-2xl text-brand-red mb-2">02</div>
+            <h4 class="font-bold text-base mb-1">Scan QRIS &amp; Konfirmasi</h4>
+            <p class="text-xs text-zinc-300 leading-relaxed">Lakukan pembayaran melalui barcode QRIS yang muncul, lalu tekan lanjut ke WhatsApp resmi AIST0RE.</p>
+          </div>
+          <div 
+            onclick="openDirectWhatsApp()" 
+            class="glass-dark-card text-white p-6 rounded-2xl cursor-pointer hover:border-brand-red transition-all duration-300 hover:-translate-y-1"
+          >
+            <div class="font-display font-black text-2xl text-brand-red mb-2">03</div>
+            <h4 class="font-bold text-base mb-1">Aktivasi &amp; Siap Pakai</h4>
+            <p class="text-xs text-zinc-300 leading-relaxed">Kirim bukti bayar ke Admin dan undangan tim atau kredensial akun langsung diproses cepat.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ (ACCORDION) ================= -->
+    <section id="faq" class="py-20 md:py-28 bg-brand-logoBg border-b-2 border-brand-black">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-14">
+          <span class="badge-editorial text-xs font-black uppercase text-brand-red tracking-widest bg-brand-black px-3 py-1 rounded">Bantuan &amp; Informasi</span>
+          <h2 class="font-display text-3xl font-extrabold text-brand-black mt-3 mb-2">Pertanyaan yang Sering Diajukan</h2>
+          <p class="text-brand-black/80 font-medium text-sm">Temukan jawaban cepat seputar langganan di AIST0RE.</p>
+        </div>
+
+        <!-- Accordion Items -->
+        <div class="space-y-4" id="faqAccordion">
+          
+          <!-- Item 1 -->
+          <div class="glass-dark-card rounded-2xl overflow-hidden" style="box-shadow: 4px 4px 0px 0px #EB0505;">
+            <button 
+              type="button" 
+              onclick="toggleFaq(this)" 
+              class="w-full px-5 py-4 text-left font-bold text-sm sm:text-base flex items-center justify-between text-white hover:text-brand-logoBg focus:outline-none transition-colors cursor-pointer"
+            >
+              <span>Apa perbedaan CANVA PREMIUM dan CANVA PRIVATE?</span>
+              <i data-lucide="chevron-down" class="w-5 h-5 text-brand-red transform transition-transform duration-200 shrink-0 ml-2"></i>
+            </button>
+            <div class="faq-content hidden px-5 pb-4 pt-2 text-xs sm:text-sm text-zinc-300 border-t border-brand-logoBg/15 bg-white/5 leading-relaxed">
+              Pada <strong>Canva Premium</strong>, email pribadi Anda diundang ke tim Pro resmi (tanpa password). Sedangkan <strong>Canva Private</strong> (Rp30.000 / 1 Bulan) adalah akun siap pakai berupa email &amp; sandi tinggal login, fitur premium aktif, dan dapat mengundang hingga 100 member sendiri.
             </div>
           </div>
 
-          <!-- Notification Toast Box -->
-          <div id="validationNotice" class="hidden text-xs text-brand-red bg-zinc-900 p-3 rounded-lg border border-brand-red"></div>
+          <!-- Item 2 -->
+          <div class="glass-dark-card rounded-2xl overflow-hidden" style="box-shadow: 4px 4px 0px 0px #EB0505;">
+            <button 
+              type="button" 
+              onclick="toggleFaq(this)" 
+              class="w-full px-5 py-4 text-left font-bold text-sm sm:text-base flex items-center justify-between text-white hover:text-brand-logoBg focus:outline-none transition-colors cursor-pointer"
+            >
+              <span>Apa yang dimaksud dengan CapCut Privat?</span>
+              <i data-lucide="chevron-down" class="w-5 h-5 text-brand-red transform transition-transform duration-200 shrink-0 ml-2"></i>
+            </button>
+            <div class="faq-content hidden px-5 pb-4 pt-2 text-xs sm:text-sm text-zinc-300 border-t border-brand-logoBg/15 bg-white/5 leading-relaxed">
+              CapCut Privat berarti akun tidak dipakai bersamaan dengan banyak orang acak seperti akun sharing umum. Ini mencegah akun sering tertendang (<em>logout</em>) saat sedang mengedit video penting.
+            </div>
+          </div>
 
-          <!-- Tombol Submit -->
-          <button 
-            type="submit" 
-            id="submitOrderBtn"
-            class="w-full bg-brand-red hover:bg-brand-redDark text-white py-4 px-6 rounded-xl font-black uppercase text-sm tracking-wider shadow-lg shadow-brand-red/30 transition-all flex items-center justify-center gap-2 group active:scale-[0.99] border border-brand-red cursor-pointer"
-          >
-            <i data-lucide="qr-code" class="w-5 h-5 transition-transform group-hover:scale-110"></i>
-            <span>Konfirmasi Pesanan & Bayar QRIS</span>
-          </button>
+          <!-- Item 3 -->
+          <div class="glass-dark-card rounded-2xl overflow-hidden" style="box-shadow: 4px 4px 0px 0px #EB0505;">
+            <button 
+              type="button" 
+              onclick="toggleFaq(this)" 
+              class="w-full px-5 py-4 text-left font-bold text-sm sm:text-base flex items-center justify-between text-white hover:text-brand-logoBg focus:outline-none transition-colors cursor-pointer"
+            >
+              <span>Metode pembayaran apa saja yang diterima?</span>
+              <i data-lucide="chevron-down" class="w-5 h-5 text-brand-red transform transition-transform duration-200 shrink-0 ml-2"></i>
+            </button>
+            <div class="faq-content hidden px-5 pb-4 pt-2 text-xs sm:text-sm text-zinc-300 border-t border-brand-logoBg/15 bg-white/5 leading-relaxed">
+              Kami menerima QRIS otomatis sesuai nominal (Semua E-Wallet seperti GoPay, OVO, Dana, ShopeePay) serta Transfer Bank. Sangat fleksibel dan instan.
+            </div>
+          </div>
 
-          <p class="text-center text-[11px] text-zinc-400">
-            QRIS pembayaran dan detail pesanan akan otomatis tampil sebelum lanjut ke WhatsApp.
-          </p>
-        </form>
+          <!-- Item 4 -->
+          <div class="glass-dark-card rounded-2xl overflow-hidden" style="box-shadow: 4px 4px 0px 0px #EB0505;">
+            <button 
+              type="button" 
+              onclick="toggleFaq(this)" 
+              class="w-full px-5 py-4 text-left font-bold text-sm sm:text-base flex items-center justify-between text-white hover:text-brand-logoBg focus:outline-none transition-colors cursor-pointer"
+            >
+              <span>Berapa lama proses setelah saya mengirim pesan WhatsApp?</span>
+              <i data-lucide="chevron-down" class="w-5 h-5 text-brand-red transform transition-transform duration-200 shrink-0 ml-2"></i>
+            </button>
+            <div class="faq-content hidden px-5 pb-4 pt-2 text-xs sm:text-sm text-zinc-300 border-t border-brand-logoBg/15 bg-white/5 leading-relaxed">
+              Admin akan merespons dalam 1–10 menit saat jam operasional. Akun biasanya aktif dalam waktu kurang dari 5 menit setelah bukti transfer dikonfirmasi.
+            </div>
+          </div>
+
+        </div>
       </div>
+    </section>
 
-    </div>
-  </section>
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-brand-black text-white pt-16 pb-28 lg:pb-12 border-t-4 border-brand-red">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-zinc-800">
+          
+          <!-- Brand & Description -->
+          <div class="md:col-span-6 space-y-4">
+            <a href="#beranda" onclick="handleNavClick(event, 'beranda')" class="inline-block" aria-label="AIST0RE Footer Logo">
+              <img 
+                src="https://i.imgur.com/tL0yndP.jpeg" 
+                alt="AIST0RE Official Logo" 
+                class="h-11 sm:h-12 w-auto object-contain rounded-xl border border-zinc-700 p-0.5 bg-brand-logoBg" 
+                onerror="this.onerror=null; this.src='assets/images/logo.png';"
+              />
+            </a>
+            <p class="text-xs sm:text-sm text-zinc-400 max-w-sm leading-relaxed">
+              AIST0RE adalah platform penyedia layanan aplikasi premium terpercaya di Indonesia. Membantu desainer, editor, pelajar, dan konten kreator mendapatkan akses terbaik dengan harga ramah kantong.
+            </p>
+            <div class="flex items-center gap-3 text-xs text-zinc-400">
+              <span class="inline-block w-2 h-2 rounded-full bg-brand-red"></span>
+              Operasional Setiap Hari: 08.00 — 23.00 WIB
+            </div>
+          </div>
+
+          <!-- Navigasi Cepat -->
+          <div class="md:col-span-3 space-y-3">
+            <h5 class="text-xs font-bold uppercase tracking-widest text-brand-red">Navigasi</h5>
+            <ul class="space-y-2 text-xs sm:text-sm text-zinc-400 font-medium">
+              <li><button type="button" onclick="scrollToSection('katalog')" class="hover:text-brand-logoBg transition-colors cursor-pointer text-left">Katalog Layanan</button></li>
+              <li><button type="button" onclick="scrollToSection('video-promo')" class="hover:text-brand-logoBg transition-colors cursor-pointer text-left">Video Promosi</button></li>
+              <li><button type="button" onclick="scrollToSection('keunggulan')" class="hover:text-brand-logoBg transition-colors cursor-pointer text-left">Keunggulan Toko</button></li>
+              <li><button type="button" onclick="scrollToSection('cara-pesan')" class="hover:text-brand-logoBg transition-colors cursor-pointer text-left">Panduan Pesan</button></li>
+              <li><button type="button" onclick="scrollToSection('faq')" class="hover:text-brand-logoBg transition-colors cursor-pointer text-left">Pusat Bantuan (FAQ)</button></li>
+            </ul>
+          </div>
+
+          <!-- Kontak Info -->
+          <div class="md:col-span-3 space-y-3">
+            <h5 class="text-xs font-bold uppercase tracking-widest text-brand-red">Kontak Bantuan</h5>
+            <p class="text-xs text-zinc-400">Hubungi tim admin untuk kerja sama atau kendala pemesanan:</p>
+            <div class="pt-1">
+              <button 
+                type="button"
+                onclick="openDirectWhatsApp()" 
+                class="glass-sub-surface inline-flex items-center gap-2 hover:border-brand-red px-3.5 py-2 rounded-xl text-xs font-bold text-white transition-all shadow-[3px_3px_0px_0px_#EB0505] cursor-pointer"
+              >
+                <i data-lucide="phone" class="w-3.5 h-3.5 text-brand-red"></i>
+                <span id="footerWaDisplay">+62 895-4052-78280</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Copyright Bar -->
+        <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-500 gap-4">
+          <p>&copy; 2026 AIST0RE. All rights reserved.</p>
+          <p class="font-mono text-[11px] text-zinc-600">Design &amp; System by AIST0RE Creative Media</p>
+        </div>
+      </div>
+    </footer>
+
+  </main>
 
   <!-- ================= MODAL POPUP QRIS PEMBAYARAN ================= -->
   <div 
     id="qrisModal" 
-    class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm transition-opacity duration-300"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="qrisModalTitle"
+    class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-md transition-opacity duration-300"
     onclick="handleModalBackdropClick(event)"
   >
     <div 
-      class="relative w-full max-w-md bg-brand-cardDark border-2 border-brand-red rounded-3xl p-6 sm:p-7 shadow-[10px_10px_0px_0px_#121212] text-white"
+      class="glass-modal-card relative w-full max-w-md rounded-3xl p-6 sm:p-7 text-white max-h-[92vh] overflow-y-auto"
       onclick="event.stopPropagation()"
     >
       <!-- Tombol Tutup -->
       <button 
         type="button" 
         onclick="closeQrisModal()" 
-        class="absolute top-4 right-4 text-zinc-400 hover:text-white bg-zinc-900 border border-zinc-700 w-8 h-8 rounded-full flex items-center justify-center transition-colors cursor-pointer"
+        class="absolute top-4 right-4 text-zinc-400 hover:text-white bg-white/10 border border-brand-logoBg/25 w-8 h-8 rounded-full flex items-center justify-center transition-colors cursor-pointer"
         aria-label="Tutup Jendela"
       >
         <i data-lucide="x" class="w-4 h-4"></i>
@@ -598,36 +1298,54 @@
           <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
           Pesanan Siap Dibayar
         </span>
-        <h3 class="font-display text-xl sm:text-2xl font-black text-white">Scan QRIS AIST0RE</h3>
-        <p class="text-xs text-zinc-400 mt-1">Unduh atau screenshot barcode di bawah untuk pembayaran via semua e-wallet & m-banking.</p>
+        <h3 id="qrisModalTitle" class="font-display text-xl sm:text-2xl font-black text-white">Scan QRIS AIST0RE</h3>
+        <p class="text-xs text-zinc-400 mt-1">Unduh atau screenshot barcode di bawah untuk pembayaran via semua e-wallet &amp; m-banking.</p>
       </div>
 
       <!-- Detail Singkat Pesanan -->
-      <div class="p-3.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs space-y-1.5 mb-4">
+      <div class="glass-sub-surface p-3.5 rounded-xl text-xs space-y-1.5 mb-4">
         <div class="flex justify-between text-zinc-400">
           <span>Pemesan:</span>
           <span id="modalBuyerName" class="font-bold text-white">-</span>
         </div>
         <div class="flex justify-between text-zinc-400">
-          <span>Item:</span>
-          <span id="modalOrderItem" class="font-bold text-white text-right">-</span>
+          <span>Produk:</span>
+          <span id="modalOrderProduct" class="font-bold text-brand-logoBg text-right">-</span>
         </div>
-        <div class="flex justify-between text-zinc-400 border-t border-zinc-800 pt-1.5 mt-1.5">
+        <div class="flex justify-between text-zinc-400">
+          <span>Durasi / Paket:</span>
+          <span id="modalOrderDuration" class="font-bold text-white text-right">-</span>
+        </div>
+        <div class="flex justify-between text-zinc-400 border-t border-brand-logoBg/15 pt-1.5 mt-1.5">
           <span class="font-bold text-white">Total Tagihan:</span>
-          <span id="modalOrderPrice" class="font-display font-extrabold text-brand-red text-sm">-</span>
+          <span id="modalOrderPrice" class="font-display font-extrabold text-white text-sm">-</span>
         </div>
       </div>
 
-      <!-- Tampilan Gambar QRIS -->
-      <div class="bg-white p-3 rounded-2xl border-2 border-brand-black flex flex-col items-center justify-center relative shadow-inner">
+      <!-- Tampilan Gambar QRIS + Penanganan Error Spesifik -->
+      <div class="bg-white p-3 rounded-2xl border-2 border-brand-black flex flex-col items-center justify-center relative shadow-inner min-h-[210px]">
         <img 
           id="qrisImage"
           src="https://i.imgur.com/E4ZaxXZ.jpeg" 
-          alt="QRIS AISTORE" 
-          class="w-full max-h-72 object-contain rounded-lg"
+          alt="QRIS Pembayaran AIST0RE" 
+          onload="handleQrisImageLoad()"
+          onerror="handleQrisImageError()"
+          class="w-full max-h-64 object-contain rounded-lg"
         />
-        <div class="mt-2 text-[10px] text-zinc-600 font-mono text-center">
-          NMID / QRIS Resmi Sesuai Nominal • Semua E-Wallet & Bank
+
+        <!-- Fallback jika gambar QRIS gagal dimuat (TIDAK menukar ke QRIS produk lain) -->
+        <div id="qrisErrorFallback" class="hidden text-center p-4 space-y-2">
+          <div class="w-11 h-11 rounded-full bg-brand-red/15 text-brand-red flex items-center justify-center mx-auto">
+            <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+          </div>
+          <h4 class="text-xs font-black text-brand-black uppercase">Gambar QRIS Gagal Dimuat</h4>
+          <p class="text-[11px] text-zinc-700 leading-relaxed">
+            Koneksi ke server gambar QRIS sedang terganggu. Silakan klik tombol <strong>"Lanjut ke WhatsApp Admin"</strong> di bawah untuk meminta barcode QRIS pembayaran langsung dari Admin.
+          </p>
+        </div>
+
+        <div id="qrisCaption" class="mt-2 text-[10px] text-zinc-600 font-mono text-center">
+          NMID / QRIS Resmi Sesuai Nominal • Semua E-Wallet &amp; Bank
         </div>
       </div>
 
@@ -639,7 +1357,7 @@
             type="button"
             id="downloadQrisBtn" 
             onclick="downloadActiveQrisImage()" 
-            class="flex items-center justify-center gap-1.5 bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold py-3 px-3 rounded-xl border border-zinc-700 transition active:scale-95 text-center cursor-pointer"
+            class="glass-sub-surface flex items-center justify-center gap-1.5 hover:border-brand-logoBg text-white text-xs font-bold py-3 px-3 rounded-xl transition active:scale-95 text-center cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
           >
             <i data-lucide="download" class="w-3.5 h-3.5 text-brand-logoBg"></i>
             <span id="downloadBtnText">Unduh QR</span>
@@ -649,7 +1367,7 @@
           <button 
             type="button" 
             onclick="copyInstructionNotice()" 
-            class="flex items-center justify-center gap-1.5 bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold py-3 px-3 rounded-xl border border-zinc-700 transition active:scale-95 text-center cursor-pointer"
+            class="glass-sub-surface flex items-center justify-center gap-1.5 hover:border-brand-red text-white text-xs font-bold py-3 px-3 rounded-xl transition active:scale-95 text-center cursor-pointer"
           >
             <i data-lucide="camera" class="w-3.5 h-3.5 text-brand-red"></i>
             <span>Screenshot QR</span>
@@ -668,241 +1386,14 @@
         </button>
       </div>
 
-      <p id="screenshotAlert" class="text-center text-[11px] text-brand-logoBg mt-3 hidden font-semibold bg-zinc-900 py-2 px-3 rounded-lg border border-zinc-800">
+      <p id="screenshotAlert" class="text-center text-[11px] text-brand-logoBg mt-3 hidden font-semibold bg-white/5 py-2 px-3 rounded-lg border border-brand-logoBg/20">
         💡 Silakan tangkap layar (screenshot) barcode ini lalu kirimkan bukti bayar ke WhatsApp Admin.
       </p>
     </div>
   </div>
 
-  <!-- ================= KEUNGGULAN (3 VALUE PROPOSITIONS) ================= -->
-  <section id="keunggulan" class="py-20 md:py-28 bg-brand-black text-white border-b-2 border-brand-black">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-16">
-        <span class="badge-editorial text-xs font-black uppercase text-brand-red tracking-widest bg-zinc-900 px-3 py-1 rounded border border-brand-red/30">Standar Layanan</span>
-        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-3 mb-4">Mengapa Memilih AIST0RE?</h2>
-        <p class="text-zinc-300 text-sm sm:text-base">Komitmen kami memberikan kenyamanan transaksi dan jaminan akses akun berkualitas terbaik.</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        
-        <!-- Nilai 1 -->
-        <div class="p-8 rounded-2xl border-2 border-zinc-800 bg-brand-cardDark shadow-[6px_6px_0px_0px_#EB0505] transition-transform hover:-translate-y-1">
-          <div class="w-12 h-12 rounded-xl bg-brand-red text-white flex items-center justify-center font-bold mb-6">
-            <i data-lucide="tag" class="w-6 h-6"></i>
-          </div>
-          <h3 class="font-display text-xl font-bold text-white mb-3">Harga Terjangkau</h3>
-          <p class="text-sm text-zinc-300 leading-relaxed">
-            Mulai dari Rp10.000 saja, Anda sudah bisa menikmati fitur kreasi profesional tanpa harus membayar biaya bulanan internasional yang mahal.
-          </p>
-        </div>
-
-        <!-- Nilai 2 -->
-        <div class="p-8 rounded-2xl border-2 border-zinc-800 bg-brand-cardDark shadow-[6px_6px_0px_0px_#CBC5A0] transition-transform hover:-translate-y-1">
-          <div class="w-12 h-12 rounded-xl bg-brand-logoBg text-brand-black flex items-center justify-center font-bold mb-6">
-            <i data-lucide="zap" class="w-6 h-6"></i>
-          </div>
-          <h3 class="font-display text-xl font-bold text-white mb-3">Pemesanan Mudah</h3>
-          <p class="text-sm text-zinc-300 leading-relaxed">
-            Tidak perlu registrasi rumit atau proses berbelit-belit. Cukup pilih paket, isi form, dan langsung konfirmasi secara instan lewat WhatsApp.
-          </p>
-        </div>
-
-        <!-- Nilai 3 -->
-        <div class="p-8 rounded-2xl border-2 border-zinc-800 bg-brand-cardDark shadow-[6px_6px_0px_0px_#EB0505] transition-transform hover:-translate-y-1">
-          <div class="w-12 h-12 rounded-xl bg-brand-red text-white flex items-center justify-center font-bold mb-6">
-            <i data-lucide="smile" class="w-6 h-6"></i>
-          </div>
-          <h3 class="font-display text-xl font-bold text-white mb-3">Pelayanan Ramah</h3>
-          <p class="text-sm text-zinc-300 leading-relaxed">
-            Admin kami siap mendampingi proses aktivasi akun hingga berhasil digunakan, lengkap dengan panduan lengkap dan garansi responsif.
-          </p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= CARA PESAN ================= -->
-  <section id="cara-pesan" class="py-16 bg-brand-logoBg border-b-2 border-brand-black">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-8 mb-12">
-        <div>
-          <span class="badge-editorial text-xs font-black uppercase text-brand-red tracking-widest bg-brand-black px-3 py-1 rounded">3 Langkah Singkat</span>
-          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-brand-black mt-2">Alur Pemesanan Cepat</h2>
-        </div>
-        <p class="text-xs sm:text-sm text-brand-black/80 font-medium max-w-md">Proses tervalidasi langsung dalam genggaman Anda. Dikerjakan segera setelah konfirmasi masuk.</p>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
-        <div 
-          onclick="scrollToSection('katalog')" 
-          class="bg-brand-black text-white p-6 rounded-2xl border-2 border-brand-black shadow-[5px_5px_0px_0px_#EB0505] cursor-pointer hover:border-brand-red transition-all"
-        >
-          <div class="font-display font-black text-2xl text-brand-red mb-2">01</div>
-          <h4 class="font-bold text-base mb-1">Pilih Produk & Paket</h4>
-          <p class="text-xs text-zinc-300">Tentukan langganan Canva Pro atau CapCut Privat sesuai durasi yang dibutuhkan.</p>
-        </div>
-        <div 
-          onclick="scrollToSection('pemesanan')" 
-          class="bg-brand-black text-white p-6 rounded-2xl border-2 border-brand-black shadow-[5px_5px_0px_0px_#EB0505] cursor-pointer hover:border-brand-red transition-all"
-        >
-          <div class="font-display font-black text-2xl text-brand-red mb-2">02</div>
-          <h4 class="font-bold text-base mb-1">Kirim via WhatsApp</h4>
-          <p class="text-xs text-zinc-300">Tekan tombol pesan untuk mengirim format rincian ke WhatsApp resmi AIST0RE.</p>
-        </div>
-        <div 
-          onclick="openDirectWhatsApp()" 
-          class="bg-brand-black text-white p-6 rounded-2xl border-2 border-brand-black shadow-[5px_5px_0px_0px_#EB0505] cursor-pointer hover:border-brand-red transition-all"
-        >
-          <div class="font-display font-black text-2xl text-brand-red mb-2">03</div>
-          <h4 class="font-bold text-base mb-1">Bayar & Aktivasi</h4>
-          <p class="text-xs text-zinc-300">Lakukan pembayaran (QRIS/E-Wallet/Transfer) dan akun premium Anda langsung aktif.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= FAQ (ACCORDION) ================= -->
-  <section id="faq" class="py-20 md:py-28 bg-brand-logoBg border-b-2 border-brand-black">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center mb-14">
-        <span class="badge-editorial text-xs font-black uppercase text-brand-red tracking-widest bg-brand-black px-3 py-1 rounded">Bantuan & Informasi</span>
-        <h2 class="font-display text-3xl font-extrabold text-brand-black mt-3 mb-2">Pertanyaan yang Sering Diajukan</h2>
-        <p class="text-brand-black/80 font-medium text-sm">Temukan jawaban cepat seputar langganan di AIST0RE.</p>
-      </div>
-
-      <!-- Accordion Items -->
-      <div class="space-y-4" id="faqAccordion">
-        
-        <!-- Item 1 -->
-        <div class="border-2 border-brand-black rounded-xl overflow-hidden bg-brand-black shadow-[4px_4px_0px_0px_#EB0505]">
-          <button 
-            type="button" 
-            onclick="toggleFaq(this)" 
-            class="w-full px-5 py-4 text-left font-bold text-sm sm:text-base flex items-center justify-between text-white hover:text-brand-logoBg focus:outline-none transition-colors cursor-pointer"
-          >
-            <span>Apakah akun Canva Pro menggunakan email pribadi saya?</span>
-            <i data-lucide="chevron-down" class="w-5 h-5 text-brand-red transform transition-transform duration-200"></i>
-          </button>
-          <div class="faq-content hidden px-5 pb-4 pt-1 text-xs sm:text-sm text-zinc-300 border-t border-zinc-800 bg-zinc-900">
-            Ya! Untuk Canva Pro, kami mengundang akun email pribadi Anda (tanpa perlu memberikan password), atau menyediakan akun siap pakai sesuai preferensi Anda.
-          </div>
-        </div>
-
-        <!-- Item 2 -->
-        <div class="border-2 border-brand-black rounded-xl overflow-hidden bg-brand-black shadow-[4px_4px_0px_0px_#EB0505]">
-          <button 
-            type="button" 
-            onclick="toggleFaq(this)" 
-            class="w-full px-5 py-4 text-left font-bold text-sm sm:text-base flex items-center justify-between text-white hover:text-brand-logoBg focus:outline-none transition-colors cursor-pointer"
-          >
-            <span>Apa yang dimaksud dengan CapCut Privat?</span>
-            <i data-lucide="chevron-down" class="w-5 h-5 text-brand-red transform transition-transform duration-200"></i>
-          </button>
-          <div class="faq-content hidden px-5 pb-4 pt-1 text-xs sm:text-sm text-zinc-300 border-t border-zinc-800 bg-zinc-900">
-            CapCut Privat berarti akun tidak dipakai bersamaan dengan banyak orang acak seperti akun sharing umum. Ini mencegah akun sering tertendang (*logout*) saat sedang mengedit video penting.
-          </div>
-        </div>
-
-        <!-- Item 3 -->
-        <div class="border-2 border-brand-black rounded-xl overflow-hidden bg-brand-black shadow-[4px_4px_0px_0px_#EB0505]">
-          <button 
-            type="button" 
-            onclick="toggleFaq(this)" 
-            class="w-full px-5 py-4 text-left font-bold text-sm sm:text-base flex items-center justify-between text-white hover:text-brand-logoBg focus:outline-none transition-colors cursor-pointer"
-          >
-            <span>Metode pembayaran apa saja yang diterima?</span>
-            <i data-lucide="chevron-down" class="w-5 h-5 text-brand-red transform transition-transform duration-200"></i>
-          </button>
-          <div class="faq-content hidden px-5 pb-4 pt-1 text-xs sm:text-sm text-zinc-300 border-t border-zinc-800 bg-zinc-900">
-            Kami menerima QRIS otomatis sesuai nominal (Semua E-Wallet seperti GoPay, OVO, Dana, ShopeePay) serta Transfer Bank. Sangat fleksibel dan instan.
-          </div>
-        </div>
-
-        <!-- Item 4 -->
-        <div class="border-2 border-brand-black rounded-xl overflow-hidden bg-brand-black shadow-[4px_4px_0px_0px_#EB0505]">
-          <button 
-            type="button" 
-            onclick="toggleFaq(this)" 
-            class="w-full px-5 py-4 text-left font-bold text-sm sm:text-base flex items-center justify-between text-white hover:text-brand-logoBg focus:outline-none transition-colors cursor-pointer"
-          >
-            <span>Berapa lama proses setelah saya mengirim pesan WhatsApp?</span>
-            <i data-lucide="chevron-down" class="w-5 h-5 text-brand-red transform transition-transform duration-200"></i>
-          </button>
-          <div class="faq-content hidden px-5 pb-4 pt-1 text-xs sm:text-sm text-zinc-300 border-t border-zinc-800 bg-zinc-900">
-            Admin akan merespons dalam 1–10 menit saat jam operasional. Akun biasanya aktif dalam waktu kurang dari 5 menit setelah bukti transfer dikonfirmasi.
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= FOOTER ================= -->
-  <footer class="bg-brand-black text-white pt-16 pb-12 border-t-4 border-brand-red">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-zinc-800">
-        
-        <!-- Brand & Description -->
-        <div class="md:col-span-6 space-y-4">
-          <a href="#" class="inline-block" aria-label="AIST0RE Footer Logo">
-            <!-- Logo di Footer -->
-            <img 
-              src="https://i.imgur.com/tL0yndP.jpeg" 
-              alt="AIST0RE Official Logo" 
-              class="h-11 sm:h-12 w-auto object-contain rounded-xl border border-zinc-700 p-0.5 bg-brand-logoBg" 
-              onerror="this.onerror=null; this.src='assets/images/logo.png';"
-            />
-          </a>
-          <p class="text-xs sm:text-sm text-zinc-400 max-w-sm leading-relaxed">
-            AIST0RE adalah platform penyedia layanan aplikasi premium terpercaya di Indonesia. Membantu desainer, editor, pelajar, dan konten kreator mendapatkan akses terbaik dengan harga ramah kantong.
-          </p>
-          <div class="flex items-center gap-3 text-xs text-zinc-400">
-            <span class="inline-block w-2 h-2 rounded-full bg-brand-red"></span>
-            Operasional Setiap Hari: 08.00 — 23.00 WIB
-          </div>
-        </div>
-
-        <!-- Navigasi Cepat -->
-        <div class="md:col-span-3 space-y-3">
-          <h5 class="text-xs font-bold uppercase tracking-widest text-brand-red">Navigasi</h5>
-          <ul class="space-y-2 text-xs sm:text-sm text-zinc-400 font-medium">
-            <li><button type="button" onclick="scrollToSection('katalog')" class="hover:text-brand-logoBg transition-colors cursor-pointer text-left">Katalog Layanan</button></li>
-            <li><button type="button" onclick="scrollToSection('video-promo')" class="hover:text-brand-logoBg transition-colors cursor-pointer text-left">Video Promosi</button></li>
-            <li><button type="button" onclick="scrollToSection('keunggulan')" class="hover:text-brand-logoBg transition-colors cursor-pointer text-left">Keunggulan Toko</button></li>
-            <li><button type="button" onclick="scrollToSection('cara-pesan')" class="hover:text-brand-logoBg transition-colors cursor-pointer text-left">Panduan Pesan</button></li>
-            <li><button type="button" onclick="scrollToSection('faq')" class="hover:text-brand-logoBg transition-colors cursor-pointer text-left">Pusat Bantuan (FAQ)</button></li>
-          </ul>
-        </div>
-
-        <!-- Kontak Info -->
-        <div class="md:col-span-3 space-y-3">
-          <h5 class="text-xs font-bold uppercase tracking-widest text-brand-red">Kontak Bantuan</h5>
-          <p class="text-xs text-zinc-400">Hubungi tim admin untuk kerja sama atau kendala pemesanan:</p>
-          <div class="pt-1">
-            <button 
-              type="button"
-              onclick="openDirectWhatsApp()" 
-              class="inline-flex items-center gap-2 bg-zinc-900 border border-zinc-700 hover:border-brand-red px-3.5 py-2 rounded-xl text-xs font-bold text-white transition-all shadow-[3px_3px_0px_0px_#EB0505] cursor-pointer"
-            >
-              <i data-lucide="phone" class="w-3.5 h-3.5 text-brand-red"></i>
-              <span id="footerWaDisplay">+62 895-4052-78280</span>
-            </button>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Copyright Bar -->
-      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-500 gap-4">
-        <p>&copy; 2026 AIST0RE. All rights reserved.</p>
-        <p class="font-mono text-[11px] text-zinc-600">Design & System by AIST0RE Creative Media</p>
-      </div>
-    </div>
-  </footer>
-
-  <!-- ================= FLOATING WHATSAPP BUTTON ================= -->
-  <div class="fixed bottom-6 right-6 z-40">
+  <!-- ================= FLOATING WHATSAPP BUTTON (DESKTOP) ================= -->
+  <div class="fixed bottom-6 right-6 z-40 hidden lg:block">
     <button 
       type="button"
       onclick="openDirectWhatsApp()"
@@ -910,14 +1401,14 @@
       aria-label="Chat WhatsApp Admin"
     >
       <i data-lucide="message-circle" class="w-5 h-5"></i>
-      <span class="hidden sm:inline">Chat Admin</span>
+      <span>Chat Admin</span>
     </button>
   </div>
 
   <!-- ================= JAVASCRIPT LOGIC ================= -->
   <script>
     /* ============================================================
-     * KONFIGURASI TOKO & WHATSAPP ADMIN
+     * KONFIGURASI TOKO & WHATSAPP ADMIN (ASLI AIST0RE)
      * ============================================================ */
     const STORE_CONFIG = {
       adminWhatsApp: '62895405278280',
@@ -925,7 +1416,7 @@
       storeName: 'AIST0RE'
     };
 
-    // Daftar Paket Produk Lengkap beserta QRIS Dinamis masing-masing nominal
+    // Daftar Paket Produk Lengkap beserta QRIS Dinamis masing-masing produk
     const PRODUCT_DATA = {
       'CANVA PREMIUM': [
         { 
@@ -937,6 +1428,13 @@
           name: '6 Bulan — Rp40.000', 
           price: 40000, 
           qrisUrl: 'https://i.imgur.com/LxtVhrc.jpeg' 
+        }
+      ],
+      'CANVA PRIVATE': [
+        { 
+          name: '1 Bulan — Rp30.000', 
+          price: 30000, 
+          qrisUrl: 'https://i.imgur.com/dai13aA.jpeg' 
         }
       ],
       'CAPCUT PRIVAT': [
@@ -954,8 +1452,9 @@
     };
 
     let pendingWaUrl = '';
-    let currentQrisDownloadUrl = 'https://i.imgur.com/E4ZaxXZ.jpeg';
+    let currentQrisDownloadUrl = '';
     let currentQrisFileName = 'QRIS_AISTORE.jpeg';
+    let isQrisImageLoaded = false;
 
     // Inisialisasi Saat Dokumen Siap
     document.addEventListener('DOMContentLoaded', function() {
@@ -969,8 +1468,11 @@
         footerWaDisplay.textContent = STORE_CONFIG.displayWhatsApp;
       }
 
-      // Set status awal field email
+      // Set status awal field email & info akun
       adjustEmailRequirement();
+
+      // Inisialisasi ScrollSpy untuk indikator menu aktif pada Glassy Sidebar V10 & Mobile Dock
+      initNavigationScrollSpy();
 
       // Tutup modal jika tombol keyboard Escape ditekan
       document.addEventListener('keydown', function(e) {
@@ -979,6 +1481,59 @@
         }
       });
     });
+
+    // Handler klik navigasi sidebar/dock
+    function handleNavClick(event, sectionId) {
+      if (event) event.preventDefault();
+      setActiveNavItem(sectionId);
+      scrollToSection(sectionId);
+    }
+
+    // Perbarui kelas aktif pada sidebar desktop & dock mobile
+    function setActiveNavItem(sectionId) {
+      document.querySelectorAll('[data-nav-target]').forEach(btn => {
+        if (btn.getAttribute('data-nav-target') === sectionId) {
+          btn.classList.add('nav-item-active');
+        } else {
+          btn.classList.remove('nav-item-active');
+        }
+      });
+    }
+
+    // ScrollSpy otomatis saat pengguna menggulir halaman
+    function initNavigationScrollSpy() {
+      const trackedSections = ['beranda', 'katalog', 'video-promo', 'keunggulan', 'cara-pesan', 'faq'];
+      const sectionElements = trackedSections
+        .map(id => document.getElementById(id))
+        .filter(Boolean);
+
+      if (!sectionElements.length) return;
+
+      const updateActiveOnScroll = () => {
+        const scrollPosition = window.scrollY + window.innerHeight * 0.35;
+        let currentSectionId = trackedSections[0];
+
+        for (const section of sectionElements) {
+          if (section.offsetTop <= scrollPosition) {
+            currentSectionId = section.id;
+          }
+        }
+
+        // Jika pengguna berada di section #pemesanan, sorot Katalog agar konteks tetap jelas
+        const pemesananEl = document.getElementById('pemesanan');
+        if (pemesananEl && pemesananEl.offsetTop <= scrollPosition) {
+          const keunggulanEl = document.getElementById('keunggulan');
+          if (!keunggulanEl || scrollPosition < keunggulanEl.offsetTop) {
+            currentSectionId = 'katalog';
+          }
+        }
+
+        setActiveNavItem(currentSectionId);
+      };
+
+      window.addEventListener('scroll', updateActiveOnScroll, { passive: true });
+      updateActiveOnScroll();
+    }
 
     // Helper Fungsi Scroll Halus
     function scrollToSection(sectionId) {
@@ -994,13 +1549,13 @@
       window.open(`https://wa.me/${STORE_CONFIG.adminWhatsApp}?text=${msg}`, '_blank');
     }
 
-    // Handler ketika produk berganti
+    // Handler ketika produk berganti di dropdown
     function handleProductChange() {
       updatePackageOptions();
       adjustEmailRequirement();
     }
 
-    // Sesuaikan kondisi kolom email berdasarkan produk yang dipilih
+    // Sesuaikan kondisi kolom email & keterangan akun berdasarkan produk yang dipilih
     function adjustEmailRequirement() {
       const productSelect = document.getElementById('productSelect').value;
       const emailContainer = document.getElementById('emailContainer');
@@ -1008,6 +1563,8 @@
       const emailLabelText = document.getElementById('emailLabelText');
       const emailRequiredBadge = document.getElementById('emailRequiredBadge');
       const emailHelpText = document.getElementById('emailHelpText');
+      const privateAccountNotice = document.getElementById('privateAccountNotice');
+      const privateAccountNoticeText = document.getElementById('privateAccountNoticeText');
 
       if (productSelect === 'CANVA PREMIUM') {
         emailContainer.classList.remove('hidden');
@@ -1017,21 +1574,33 @@
         emailLabelText.textContent = 'Email Akun Canva';
         emailRequiredBadge.classList.remove('hidden');
         emailHelpText.textContent = 'Email Canva aktif Anda (tanpa password) untuk dikirimkan tautan undangan tim Pro resmi.';
-      } else if (productSelect === 'CAPCUT PRIVAT') {
-        // Pemesan CapCut tidak perlu email
+        privateAccountNotice.classList.add('hidden');
+      } else if (productSelect === 'CANVA PRIVATE') {
+        // CANVA PRIVATE: Akun berupa email & sandi dari Admin, pelanggan tidak perlu input email/sandi
         emailContainer.classList.add('hidden');
         buyerEmail.required = false;
         buyerEmail.disabled = true;
         buyerEmail.value = '';
+        privateAccountNotice.classList.remove('hidden');
+        privateAccountNoticeText.innerHTML = '<strong>CANVA PRIVATE (1 Bulan — Rp30.000):</strong> Akun berupa email &amp; sandi tinggal login dengan fitur premium aktif dan bisa invite hingga 100 member. Kredensial akun dikirimkan Admin setelah pembayaran dikonfirmasi.';
+      } else if (productSelect === 'CAPCUT PRIVAT') {
+        // CAPCUT PRIVAT: Akun siap pakai dari Admin
+        emailContainer.classList.add('hidden');
+        buyerEmail.required = false;
+        buyerEmail.disabled = true;
+        buyerEmail.value = '';
+        privateAccountNotice.classList.remove('hidden');
+        privateAccountNoticeText.innerHTML = '<strong>CAPCUT PRIVAT:</strong> Akun privat siap pakai akan dikirimkan oleh Admin melalui WhatsApp setelah pembayaran dikonfirmasi.';
       } else {
         // Kondisi awal (belum memilih produk)
         emailContainer.classList.remove('hidden');
         buyerEmail.required = false;
         buyerEmail.disabled = false;
         buyerEmail.placeholder = 'nama@gmail.com';
-        emailLabelText.textContent = 'Email Akun (Khusus Canva)';
+        emailLabelText.textContent = 'Email Akun (Khusus Canva Premium)';
         emailRequiredBadge.classList.add('hidden');
         emailHelpText.textContent = 'Hanya wajib diisi jika Anda memilih layanan Canva Premium.';
+        privateAccountNotice.classList.add('hidden');
       }
     }
 
@@ -1044,13 +1613,16 @@
       packageSelect.innerHTML = '<option value="" disabled selected>-- Pilih Durasi / Paket --</option>';
 
       if (PRODUCT_DATA[selectedProduct]) {
-        PRODUCT_DATA[selectedProduct].forEach(pkg => {
+        const packages = PRODUCT_DATA[selectedProduct];
+        packages.forEach((pkg, index) => {
           const option = document.createElement('option');
           option.value = pkg.name;
           option.setAttribute('data-price', pkg.price);
           option.setAttribute('data-qris', pkg.qrisUrl);
           option.textContent = pkg.name;
-          if (selectedPackageName && selectedPackageName === pkg.name) {
+
+          // Pilih otomatis jika cocok dengan klik kartu ATAU jika produk hanya punya 1 pilihan paket (misal CANVA PRIVATE)
+          if ((selectedPackageName && selectedPackageName === pkg.name) || (!selectedPackageName && packages.length === 1 && index === 0)) {
             option.selected = true;
           }
           packageSelect.appendChild(option);
@@ -1060,15 +1632,19 @@
       }
     }
 
-    // Tampilkan ringkasan harga
+    // Tampilkan ringkasan harga dan produk terpilih
     function showOrderSummary() {
+      const productSelect = document.getElementById('productSelect');
       const packageSelect = document.getElementById('packageSelect');
       const summaryCard = document.getElementById('summaryCard');
+      const summaryProductText = document.getElementById('summaryProductText');
       const priceDisplay = document.getElementById('priceDisplay');
       
       const selectedOption = packageSelect.options[packageSelect.selectedIndex];
       if (selectedOption && selectedOption.getAttribute('data-price')) {
-        const price = parseInt(selectedOption.getAttribute('data-price'));
+        const price = parseInt(selectedOption.getAttribute('data-price'), 10);
+        const durationLabel = selectedOption.value.split('—')[0].trim();
+        summaryProductText.textContent = `${productSelect.value} (${durationLabel})`;
         priceDisplay.textContent = 'Rp' + price.toLocaleString('id-ID');
         summaryCard.classList.remove('hidden');
       } else {
@@ -1121,18 +1697,19 @@
 
       validationNotice.classList.add('hidden');
 
-      // Ambil harga dan tautan QRIS dari paket yang dipilih
+      // Ambil harga dan tautan QRIS khusus dari paket yang dipilih
       const packageElement = document.getElementById('packageSelect');
       const selectedOption = packageElement.options[packageElement.selectedIndex];
       const priceVal = selectedOption.getAttribute('data-price');
-      const qrisUrl = selectedOption.getAttribute('data-qris') || 'https://i.imgur.com/E4ZaxXZ.jpeg';
-      const formattedPrice = priceVal ? 'Rp' + parseInt(priceVal).toLocaleString('id-ID') : '-';
+      const qrisUrl = selectedOption.getAttribute('data-qris');
+      const formattedPrice = priceVal ? 'Rp' + parseInt(priceVal, 10).toLocaleString('id-ID') : '-';
+      const durationLabel = packageSelect.split('—')[0].trim();
 
-      // Set data download
-      currentQrisDownloadUrl = qrisUrl;
+      // Set data download QRIS sesuai produk terpilih
+      currentQrisDownloadUrl = qrisUrl || '';
       currentQrisFileName = `QRIS_${productSelect.replace(/\s+/g, '_')}_${priceVal || 'PAY'}.jpeg`;
 
-      // Siapkan teks WhatsApp otomatis
+      // Siapkan teks WhatsApp otomatis yang akurat untuk masing-masing produk
       let message = `Halo Admin *${STORE_CONFIG.storeName}*, saya ingin memesan layanan aplikasi premium berikut:\n\n`;
       message += `👤 *Nama:* ${buyerName}\n`;
       message += `📦 *Produk:* ${productSelect}\n`;
@@ -1141,6 +1718,8 @@
       
       if (productSelect === 'CANVA PREMIUM' && buyerEmail) {
         message += `📧 *Email Akun Canva:* ${buyerEmail}\n`;
+      } else if (productSelect === 'CANVA PRIVATE') {
+        message += `🔐 *Detail Akun:* Akun Private (Email & Sandi tinggal login, fitur premium aktif, bisa invite hingga 100 member)\n`;
       } else if (productSelect === 'CAPCUT PRIVAT') {
         message += `🔑 *Tipe Akun:* Privat (Siap Pakai dari Admin)\n`;
       }
@@ -1153,18 +1732,67 @@
 
       // Update isi Modal QRIS
       document.getElementById('modalBuyerName').textContent = buyerName;
-      document.getElementById('modalOrderItem').textContent = `${productSelect} (${packageSelect.split('—')[0].trim()})`;
+      document.getElementById('modalOrderProduct').textContent = productSelect;
+      document.getElementById('modalOrderDuration').textContent = durationLabel;
       document.getElementById('modalOrderPrice').textContent = formattedPrice;
 
-      // Update gambar QRIS
+      // Reset tampilan gambar QRIS & pasang sumber gambar spesifik produk
       const qrisImage = document.getElementById('qrisImage');
+      const qrisErrorFallback = document.getElementById('qrisErrorFallback');
+      const qrisCaption = document.getElementById('qrisCaption');
+      const downloadQrisBtn = document.getElementById('downloadQrisBtn');
+
+      isQrisImageLoaded = false;
+      if (qrisErrorFallback) qrisErrorFallback.classList.add('hidden');
+      if (qrisCaption) qrisCaption.classList.remove('hidden');
+      if (downloadQrisBtn) downloadQrisBtn.disabled = false;
+
       if (qrisImage) {
-        qrisImage.src = qrisUrl;
+        if (qrisUrl) {
+          qrisImage.classList.remove('hidden');
+          qrisImage.src = qrisUrl;
+        } else {
+          handleQrisImageError();
+        }
       }
 
-      // Buka Modal
+      // Buka Modal & sembunyikan dock bawah mobile sementara agar tidak bertumpuk
       const modal = document.getElementById('qrisModal');
       modal.classList.remove('hidden');
+      const mobileBottomDock = document.getElementById('mobileBottomDock');
+      if (mobileBottomDock) mobileBottomDock.classList.add('hidden');
+
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+    }
+
+    // Callback saat gambar QRIS berhasil dimuat
+    function handleQrisImageLoad() {
+      isQrisImageLoaded = true;
+      const qrisImage = document.getElementById('qrisImage');
+      const qrisErrorFallback = document.getElementById('qrisErrorFallback');
+      const qrisCaption = document.getElementById('qrisCaption');
+      const downloadQrisBtn = document.getElementById('downloadQrisBtn');
+
+      if (qrisImage) qrisImage.classList.remove('hidden');
+      if (qrisErrorFallback) qrisErrorFallback.classList.add('hidden');
+      if (qrisCaption) qrisCaption.classList.remove('hidden');
+      if (downloadQrisBtn) downloadQrisBtn.disabled = false;
+    }
+
+    // Callback saat gambar QRIS gagal dimuat (TIDAK menukar dengan QRIS produk lain)
+    function handleQrisImageError() {
+      isQrisImageLoaded = false;
+      const qrisImage = document.getElementById('qrisImage');
+      const qrisErrorFallback = document.getElementById('qrisErrorFallback');
+      const qrisCaption = document.getElementById('qrisCaption');
+      const downloadQrisBtn = document.getElementById('downloadQrisBtn');
+
+      if (qrisImage) qrisImage.classList.add('hidden');
+      if (qrisCaption) qrisCaption.classList.add('hidden');
+      if (qrisErrorFallback) qrisErrorFallback.classList.remove('hidden');
+      if (downloadQrisBtn) downloadQrisBtn.disabled = true;
 
       if (window.lucide) {
         lucide.createIcons();
@@ -1182,11 +1810,15 @@
 
     // Tombol Unduh QRIS dengan Penanganan Kompatibel & Anti-Gagal (Canvas + Direct Fallback)
     function downloadActiveQrisImage() {
+      if (!currentQrisDownloadUrl || !isQrisImageLoaded) {
+        return;
+      }
+
       const btnText = document.getElementById('downloadBtnText');
       const originalText = btnText ? btnText.textContent : 'Unduh QR';
       if (btnText) btnText.textContent = 'Memproses...';
 
-      // 1. Teknik Render Canvas Gambar (Bypass pembatasan unduhan CORS Imgur)
+      // Teknik Render Canvas Gambar
       const img = new Image();
       img.crossOrigin = 'anonymous';
       img.src = currentQrisDownloadUrl + '?t=' + new Date().getTime();
@@ -1227,6 +1859,7 @@
 
     // Fallback jika browser membatasi rendering canvas pihak ketiga
     function triggerDirectDownloadFallback(originalText) {
+      if (!currentQrisDownloadUrl) return;
       const a = document.createElement('a');
       a.href = currentQrisDownloadUrl;
       a.target = '_blank';
@@ -1238,7 +1871,6 @@
       const btnText = document.getElementById('downloadBtnText');
       if (btnText) btnText.textContent = originalText;
 
-      // Munculkan notifikasi bantuan tangkap layar / simpan
       copyInstructionNotice();
     }
 
@@ -1247,6 +1879,10 @@
       const modal = document.getElementById('qrisModal');
       if (modal) {
         modal.classList.add('hidden');
+      }
+      const mobileBottomDock = document.getElementById('mobileBottomDock');
+      if (mobileBottomDock) {
+        mobileBottomDock.classList.remove('hidden');
       }
     }
 
